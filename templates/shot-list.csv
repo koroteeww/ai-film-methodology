@@ -1,0 +1,9 @@
+shot_id,act,start,end,dur_s,gen_s,insert_s,kind,tool,res,chars,location,tag,source,fallback,title,speech
+SH01,1,0.0,3.0,3.0,0,0,CARD,card,1080p,-,BLACK,invented,CARD-TITLE · NEW,-,Title card,
+SH02,1,3.0,11.0,8.0,8,0,AI,seedance-2.5,720p,TOMAS,LIGHTHOUSE KITCHEN,invented,F-SH02 · NEW,"Approved first frame, slow push-in, 8 s",Tea misses the cup,
+SH03,1,11.0,20.5,9.5,10,0,AI,seedance-2.5,720p,"MARA, TOMAS",LIGHTHOUSE KITCHEN,invented,F-SH03 · NEW,"Still with slow push-in, lines as subtitles only",Mara sees it,yes
+SH04,1,20.5,24.5,4.0,0,0,REAL,real,1080p,-,HARBOUR,real,REAL-01 · phone clip,"AI wave plate from SET-2, 4 s",Waves on the harbour wall,
+SH05,1,24.5,29.5,5.0,0,0,STILL,image,1080p,-,LIGHTHOUSE KITCHEN,invented,F-SH05 · NEW,-,Ticket under the sugar tin,
+SH21,3,150.0,158.0,8.0,8,0,AI,seedance-2.0-fast,720p,TOMAS,LAMP ROOM,invented,F-SH21 · REFRAME,"Approved first frame, slow push-in",Hand searches for the cloth,
+SH27,3,186.0,196.0,10.0,10,0,AI,seedance-2.5,720p,"TOMAS, MARA",LAMP ROOM,invented,F-SH27 · NEW,"Close-up insert of the key changing hands, no line",The brass key,yes
+SH42,4,297.0,300.0,3.0,0,0,CARD,card,1080p,-,BLACK,invented,CARD-END · NEW,-,End card,

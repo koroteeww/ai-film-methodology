@@ -1,0 +1,70 @@
+{
+  "_note": "Template for one contest's rules as data. ALL VALUES BELOW ARE FAKE EXAMPLES for the invented film 'The Keeper's Daughter'; replace every one from the contest's own pages and form, and give each a source tag from 'sources'. Write \"UNVERIFIED\" where no public source exists, and null where a rule does not apply. With no contest, set contest to null and fill the limits with the human's own choices. Limits that tools/shotlist_check.py reads are mirrored in 'checker_config'. See docs/07-provenance-consent-rules.md, sections 1-2.",
+  "contest": {
+    "name": "Example AI Short Film Contest",
+    "organiser": "Example Organiser",
+    "rules_url": "https://example.org/contest/rules",
+    "form_url": "https://example.org/contest/submit",
+    "faq_url": "https://example.org/contest/faq"
+  },
+  "sources": [
+    {"tag": "R1", "url": "https://example.org/contest/rules", "read_at": "2026-05-01T09:30", "saved_copy": "contest/pages/rules_2026-05-01.html"},
+    {"tag": "F1", "url": "https://example.org/contest/submit", "read_at": "2026-05-01T10:10", "saved_copy": "contest/pages/form_2026-05-01.html", "note": "field limits read from the form's script files"},
+    {"tag": "Q1", "url": "https://example.org/contest/faq", "read_at": "2026-05-07T08:00", "saved_copy": "contest/pages/faq_2026-05-07.html"}
+  ],
+  "dates": {
+    "submission_deadline": {"value": "2099-06-30T23:59", "time_zone": "UTC", "source": "R1"},
+    "results": {"value": "UNVERIFIED", "source": null}
+  },
+  "eligibility": {
+    "previously_published_allowed": {"value": false, "source": "R1"},
+    "entries_per_person": {"value": 1, "source": "R1"},
+    "form": {"value": "narrative short film", "source": "R1"}
+  },
+  "runtime": {
+    "content_s": {"value": [240, 420], "excludes": ["opening intro", "end credits"], "source": "R1"},
+    "file_max_s": {"value": 480, "source": "R1"}
+  },
+  "delivery": {
+    "aspect": {"value": "16:9", "source": "R1"},
+    "min_resolution": {"value": "1080p", "source": "R1"},
+    "container": {"value": "mp4 (H.264, AAC)", "source": "Q1"},
+    "subtitles": {"value": "English, burned in", "source": "R1"},
+    "upload": {"value": "unlisted video link", "source": "F1"},
+    "loudness": {"value": "UNVERIFIED", "source": null}
+  },
+  "ai_rules": {
+    "required_model_family": {"value": null, "source": "R1", "note": "set if the contest requires a given model's output"},
+    "min_ai_video_share": {"value": null, "counted_by": "seconds of content", "source": "R1", "note": "set if the contest requires a minimum share of AI or of one model's output"},
+    "real_footage_cap": {"value": 0.15, "source": "R1"},
+    "ai_stills_count_as_ai_video": {"value": "UNVERIFIED", "source": null},
+    "disclosure_required": {"value": true, "where": "form field and on request", "source": "F1"},
+    "keep_prompts_and_history": {"value": true, "months": 12, "source": "R1"}
+  },
+  "content_rules": {
+    "rating": {"value": "general audiences", "source": "R1"},
+    "banned": {"value": ["readable brand logos", "real people without consent", "graphic violence"], "source": "R1"},
+    "consent_required_for": {"value": ["likeness", "voice"], "source": "R1"}
+  },
+  "form_fields": [
+    {"label": "Title", "required": true, "limit": "80 characters", "source": "F1"},
+    {"label": "Synopsis", "required": true, "limit": "100 words", "source": "F1"},
+    {"label": "AI tools used", "required": true, "limit": "100 words", "source": "F1"},
+    {"label": "Poster", "required": false, "limit": "JPG or PNG, 16:9", "source": "F1"}
+  ],
+  "after_submission": {
+    "steps": [{"value": "upload raw generations if asked", "deadline": "UNVERIFIED", "source": "Q1"}],
+    "respond_to_requests_within_days": {"value": "UNVERIFIED", "source": null}
+  },
+  "judging": {
+    "criteria": {"value": ["story", "craft", "use of AI"], "source": "R1"},
+    "jury": {"value": "UNVERIFIED", "source": null}
+  },
+  "checker_config": {
+    "_note": "Copy into shots/shotlist_config.json for tools/shotlist_check.py; narrow content_s to your own target runtime. null = not checked.",
+    "content_s": [240, 420],
+    "max_real_share": 0.15,
+    "min_ai_share": null
+  },
+  "unverified": ["results date", "loudness spec", "whether AI stills count as AI video", "jury", "deadline for post-submission steps"]
+}

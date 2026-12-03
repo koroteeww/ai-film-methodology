@@ -1,0 +1,84 @@
+{
+ "title": "The Keeper's Daughter - review board (example)",
+ "budget": {
+  "unit": "credits",
+  "spent": 10,
+  "total": 400
+ },
+ "candidates": {
+  "mara": [
+   {
+    "path": "provenance/refs/mara_face_A.png",
+    "label": "Mara face A (chosen by the author)"
+   },
+   {
+    "path": "provenance/refs/kitchen_plate.png",
+    "label": "Kitchen plate, morning"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "SH05-frame",
+   "round": "round 1 - keyframes",
+   "title": "SH05 keyframe: Mara at the kitchen window",
+   "kind": "image",
+   "model": "gpt-image-2.6",
+   "settings": {
+    "aspect": "16:9",
+    "resolution": "2k",
+    "takes": 2
+   },
+   "est_cost": 8,
+   "state": "human",
+   "note": "The first frame decides the mood: she is about to say the ferry leaves at six, so her jaw is set and she does not smile.",
+   "cand_group": "mara",
+   "refs": [
+    {
+     "path": "provenance/refs/mara_face_A.png",
+     "label": "Mara face A",
+     "role": "face only"
+    }
+   ],
+   "prompt": "Medium shot, LIGHTHOUSE KITCHEN, early morning. MARA (28) stands at the window, coat half on, one hand on the strap of a packed bag, turned toward her father off-screen. Jaw set, brows drawn together, mouth closed. Cold blue window light on her face, warm stove glow behind. 35mm lens, shallow depth of field, 16:9.",
+   "results": [],
+   "previous": [],
+   "decision": "",
+   "edits": ""
+  },
+  {
+   "id": "SH09-frame",
+   "round": "round 1 - keyframes",
+   "title": "SH09 keyframe: Tomas cleans the lens",
+   "kind": "image",
+   "model": "seedream-v5-pro",
+   "est_cost": 3,
+   "state": "human",
+   "refs": [
+    {
+     "path": "provenance/refs/tomas_face_A.png",
+     "label": "Tomas face A",
+     "role": "face only"
+    }
+   ],
+   "prompt": "Close-up, LAMP ROOM. TOMAS (64) cleans the great lens by touch, eyes unfocused, lips pressed together. Amber lamp light.",
+   "results": [
+    {
+     "path": "provenance/gens/SH09/SH09__seedream-v5-pro__demo0003.png",
+     "info": "seedream-v5-pro, 3 credits"
+    }
+   ],
+   "previous": [],
+   "decision": "",
+   "edits": ""
+  },
+  {
+   "id": "SH03-frame",
+   "round": "round 1 - keyframes",
+   "title": "SH03 keyframe: Mara packs a bag",
+   "kind": "image",
+   "state": "done",
+   "approved": "provenance/frames/SH03/SH03_frame_APPROVED.png"
+  }
+ ]
+}

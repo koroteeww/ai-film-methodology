@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review board</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Board page for tools/review_server.py. Reads and saves the queue via /api/queue.
+     Queue fields are documented in tools/README.md ("Queue format"). -->
+<style>
+  :root { --bg:#0f1214; --card:#181c20; --line:#2a3036; --text:#e8e6e1; --dim:#9aa3ab; --ok:#3fb950; --warn:#d29922; --acc:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  header { position:sticky; top:0; z-index:5; background:#0b0e10ee; border-bottom:1px solid var(--line); padding:10px 20px; display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; }
+  header .sum { color:var(--dim); font-size:14px; flex:1; }
+  #saved { font-size:13px; color:var(--dim); }
+  main { max-width:1100px; margin:0 auto; padding:18px 20px 80px; }
+  .empty { color:var(--dim); padding:40px 0; text-align:center; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:12px; margin:0 0 22px; }
+  .item.human { border-color:var(--warn); }
+  .head { display:flex; gap:12px; align-items:baseline; padding:14px 18px 6px; flex-wrap:wrap; }
+  .head .title { font-size:18px; font-weight:600; }
+  .head .cost { color:var(--warn); font-size:14px; }
+  .badge { margin-left:auto; font-size:13px; padding:2px 10px; border-radius:20px; border:1px solid var(--line); color:var(--dim); }
+  .badge.human { color:var(--warn); border-color:var(--warn); }
+  .badge.agent { color:var(--acc); border-color:var(--acc); }
+  .badge.done { color:var(--ok); border-color:var(--ok); }
+  .body { padding:6px 18px 18px; display:grid; gap:16px; }
+  .note { color:var(--dim); font-size:15px; }
+  h3 { margin:0 0 8px; font-size:14px; color:var(--dim); font-weight:600; }
+  .refs, .results { display:flex; gap:12px; flex-wrap:wrap; }
+  .ref { width:160px; font-size:13px; color:var(--dim); position:relative; }
+  .ref img, .ref video { width:160px; height:130px; object-fit:contain; background:#000; border-radius:6px; cursor:zoom-in; display:block; }
+  .ref .x { position:absolute; top:4px; right:4px; background:#000a; color:#fff; border:none; border-radius:4px; cursor:pointer; padding:0 6px; font-size:16px; }
+  .add { width:160px; height:130px; border:2px dashed var(--line); border-radius:6px; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--dim); font-size:13px; padding:8px; }
+  .add.over { border-color:var(--acc); color:var(--acc); }
+  .more { margin-top:8px; }
+  .more summary { cursor:pointer; color:var(--acc); font-size:14px; }
+  .more .refs { margin-top:8px; }
+  .more .ref { cursor:pointer; }
+  .more .ref:hover img { outline:2px solid var(--acc); }
+  .settings { font-size:14px; color:var(--dim); }
+  textarea { width:100%; min-height:70px; font:15px/1.5 inherit; font-family:inherit; color:var(--text); background:#0d1013; border:1px solid var(--line); border-radius:6px; padding:10px; resize:vertical; }
+  textarea.prompt { font:14px/1.5 ui-monospace, Consolas, monospace; color:#cfd6dc; min-height:190px; }
+  textarea.prompt.edited { border-color:var(--acc); }
+  .ptools { font-size:13px; color:var(--dim); margin-top:4px; }
+  .ptools button { font:inherit; color:var(--acc); background:none; border:none; cursor:pointer; text-decoration:underline; padding:0; }
+  #rounds { display:flex; gap:6px; flex-wrap:wrap; }
+  #rounds button { font:inherit; font-size:14px; color:var(--text); background:#0d1013; border:1px solid var(--line); border-radius:6px; padding:4px 10px; cursor:pointer; }
+  #rounds button.on { border-color:var(--ok); background:#132018; }
+  .res { width:330px; }
+  .res img, .res video { width:330px; max-height:220px; object-fit:contain; background:#000; border-radius:6px; display:block; cursor:zoom-in; }
+  .res .cap { font-size:13px; color:var(--dim); margin-top:4px; }
+  .choice label { display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line); border-radius:8px; margin-bottom:6px; cursor:pointer; }
+  .choice label:hover { border-color:var(--acc); }
+  .choice input { margin-top:5px; transform:scale(1.2); }
+  .choice b { display:block; }
+  .choice span { color:var(--dim); font-size:14px; }
+  .choice label.on { border-color:var(--ok); background:#132018; }
+  #zoom { position:fixed; inset:0; background:#000e; display:none; align-items:center; justify-content:center; z-index:20; }
+  #zoom img { max-width:95vw; max-height:95vh; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Review board</h1>
+  <span id="rounds"></span>
+  <span class="sum" id="sum"></span>
+  <span id="saved"></span>
+</header>
+<main id="items"></main>
+<div id="zoom" onclick="this.style.display='none'"><img id="zimg" alt=""></div>
+<script>
+// Card states: "human" = waiting for the human, "agent" = waiting for the agent, "done" = closed.
+let Q = null, timer = null, VIEW = null;
+const f = p => '/file?p=' + encodeURIComponent(p);
+const isVid = p => /\.(mp4|mov|webm)$/i.test(p);
+const isAud = p => /\.(wav|mp3|m4a|ogg|flac)$/i.test(p);
+const esc = s => (s ?? '').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BADGE = {human:['Waiting for you','human'], agent:['Waiting for the agent','agent'], done:['Done','done'], queue:['Queued for the agent','agent'], queued:['Queued for the agent','agent']};
+// est_credits is accepted as an alias of est_cost
+const cost = it => it.est_cost ?? it.est_credits;
+const unit = () => (Q.budget && Q.budget.unit) || 'credits';
+
+function options(it) {
+  const o = [];
+  if ((it.results || []).length) {
+    it.results.forEach((r, i) => o.push(['keep:' + i, `Keep take ${i + 1}`, 'This file goes into the film.']));
+    o.push(['revise', 'Revise', 'The agent rewrites the prompt from your notes below and shows the card again. Nothing is spent until you choose Generate.']);
+  } else {
+    o.push(['generate', 'Generate', `The agent runs this exact request: these references, this prompt, about ${esc(cost(it) ?? '?')} ${esc(unit())}.`]);
+    o.push(['revise', 'Revise first', 'The agent changes the prompt or references from your notes below and shows the card again. Nothing is spent.']);
+  }
+  o.push(['drop', 'Not needed', 'The card is closed; nothing is generated.']);
+  return o;
+}
+
+async function load() {
+  Q = await (await fetch('/api/queue')).json();
+  Q.items ||= []; Q.candidates ||= {}; Q.budget ||= {unit:'credits', spent:0, total:0};
+  if (Q.title) { document.getElementById('title').textContent = Q.title; document.title = Q.title; }
+  render();
+}
+function dirty() { document.getElementById('saved').textContent = 'saving...'; clearTimeout(timer); timer = setTimeout(save, 800); }
+async function save() {
+  try {
+    const r = await (await fetch('/api/queue', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(Q)})).json();
+    document.getElementById('saved').textContent = r.ok ? 'saved ' + r.updated.slice(11) : 'SAVE FAILED';
+  } catch (e) { document.getElementById('saved').textContent = 'SAVE FAILED (is the server running?)'; }
+  summary();
+}
+// Rounds: cards carry it.round (e.g. "round 2 - faces"); cards without one fall into "unsorted".
+const roundOf = it => it.round || 'unsorted';
+function rounds() {
+  const all = [...new Set(Q.items.map(roundOf))];
+  if (!VIEW || !all.includes(VIEW)) VIEW = all.filter(r => r !== 'unsorted').pop() || all[0];
+  const box = document.getElementById('rounds');
+  box.innerHTML = all.map(r => `<button class="${r === VIEW ? 'on' : ''}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { VIEW = b.dataset.r; render(); });
+}
+function summary() {
+  const shown = Q.items.filter(i => roundOf(i) === VIEW);
+  const wait = shown.filter(i => i.state === 'human').length;
+  const want = shown.filter(i => i.decision === 'generate' && !(i.results || []).length).reduce((a, i) => a + (+cost(i) || 0), 0);
+  const all = shown.filter(i => i.decision !== 'drop').reduce((a, i) => a + (+cost(i) || 0), 0);
+  const spent = +Q.budget.spent || 0;  // the agent updates this from the provider balance after each run
+  const total = +Q.budget.total || 0;
+  document.getElementById('sum').textContent =
+    `this round: ${wait} waiting for you | approved to generate ~${want} ${unit()} (whole round ~${all})` +
+    (total ? ` | spent ${spent} of ${total} ${unit()}` : '');
+}
+function zoom(p) { if (isVid(p) || isAud(p)) return; document.getElementById('zimg').src = f(p); document.getElementById('zoom').style.display = 'flex'; }
+function media(p) {
+  if (isAud(p)) return `<audio src="${f(p)}" controls preload="none" style="width:100%"></audio>`;
+  if (isVid(p)) return `<video src="${f(p)}" controls preload="metadata"></video>`;
+  return `<img src="${f(p)}" loading="lazy" alt="${esc(p)}" data-zoom="${esc(p)}">`;
+}
+function settings(it) {
+  const s = Object.assign({}, it.settings || {});
+  if (it.model) s.model = it.model;
+  const parts = Object.entries(s).map(([k, v]) => `${esc(k)}: ${esc(v)}`);
+  return parts.length ? `<div class="settings">${parts.join(' | ')}</div>` : '';
+}
+
+function render() {
+  rounds();
+  summary();
+  const box = document.getElementById('items'); box.innerHTML = '';
+  const shown = Q.items.filter(it => roundOf(it) === VIEW);
+  if (!shown.length) { box.innerHTML = '<div class="empty">The queue is empty. The agent adds cards to the queue file.</div>'; return; }
+  shown.forEach(it => {
+    const el = document.createElement('section');
+    el.className = 'item' + (it.state === 'human' ? ' human' : '');
+    if (it.state === 'done' && it.approved) {
+      el.innerHTML = `<div class="head"><span class="title">${esc(it.title)}</span><span class="badge done">Done: you chose this</span></div>
+        <div class="body"><div class="res">${media(it.approved)}</div></div>`;
+      wireZoom(el); box.appendChild(el); return;
+    }
+    const pool = (it.cand_group && Q.candidates[it.cand_group]) || [];
+    const cands = pool.filter(c => !(it.refs || []).some(r => r.path === c.path));
+    const [bt, bc] = BADGE[it.state] || BADGE.human;
+    const edited = it.prompt_agent !== undefined && it.prompt !== it.prompt_agent;
+    el.innerHTML = `
+      <div class="head"><span class="title">${esc(it.title || it.id)}</span>
+        <span class="cost">${esc(it.kind || 'item')} | ~${esc(cost(it) ?? '?')} ${esc(unit())}</span>
+        <span class="badge ${bc}">${bt}</span></div>
+      <div class="body">
+        ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
+        ${settings(it)}
+        <div><h3>Reference files that will be uploaded (x = remove)</h3>
+          <div class="refs">
+            ${(it.refs || []).map((r, i) => `<div class="ref">${media(r.path)}<button class="x" data-del="${i}" title="remove">x</button>${esc(r.label || r.path)}${r.role ? ' [' + esc(r.role) + ']' : ''}</div>`).join('')}
+            <div class="add" data-drop>Drop your own files here</div>
+          </div>
+          ${cands.length ? `<details class="more"><summary>Other candidates (${cands.length}): click one to add it</summary>
+            <div class="refs">${cands.map((c, i) => `<div class="ref" data-add="${i}">${media(c.path)}${esc(c.label || c.path)}</div>`).join('')}</div></details>` : ''}
+        </div>
+        <div><h3>Prompt (edit here; it saves itself)</h3>
+          <textarea class="prompt${edited ? ' edited' : ''}" data-prompt>${esc(it.prompt)}</textarea>
+          <div class="ptools"></div></div>
+        ${(it.results || []).length ? `<div><h3>Results</h3><div class="results">${it.results.map((r, i) => `
+          <div class="res">${media(r.path)}<div class="cap">Take ${i + 1}${r.info ? ' | ' + esc(r.info) : ''}</div></div>`).join('')}</div></div>` : ''}
+        ${(it.previous || []).length ? `<details class="more"><summary>Earlier attempts (${it.previous.length})</summary><div class="results">${it.previous.map(r => `
+          <div class="res">${media(r.path)}<div class="cap">${esc(r.info || '')}</div></div>`).join('')}</div></details>` : ''}
+        <div class="choice"><h3>Your decision</h3>
+          ${options(it).map(([v, t, d]) => `<label class="${it.decision === v ? 'on' : ''}"><input type="radio" name="d-${esc(it.id)}" value="${v}" ${it.decision === v ? 'checked' : ''}><div><b>${t}</b><span>${d}</span></div></label>`).join('')}
+        </div>
+        <div><h3>Your notes (what to change in the prompt or the references)</h3>
+          <textarea data-edits placeholder="e.g. closer on her face; keep the lamp room light cold; no rain">${esc(it.edits)}</textarea></div>
+      </div>`;
+    el.querySelectorAll('input[type=radio]').forEach(n => n.onchange = () => { it.decision = n.value; it.state = 'agent'; dirty(); render(); });
+    el.querySelector('[data-edits]').oninput = e => { it.edits = e.target.value; dirty(); };
+    const pr = el.querySelector('[data-prompt]');
+    const tools = el.querySelector('.ptools');
+    const updTools = () => {
+      const ed = it.prompt_agent !== undefined && it.prompt !== it.prompt_agent;
+      pr.classList.toggle('edited', ed);
+      tools.innerHTML = ed ? 'you edited the prompt | <button data-undo>restore the agent\'s version</button>' : 'prompt as written by the agent';
+      const un = tools.querySelector('[data-undo]');
+      if (un) un.onclick = () => { it.prompt = it.prompt_agent; pr.value = it.prompt; updTools(); dirty(); };
+    };
+    pr.oninput = e => { if (it.prompt_agent === undefined) it.prompt_agent = it.prompt; it.prompt = e.target.value; updTools(); dirty(); };
+    updTools();
+    el.querySelectorAll('[data-del]').forEach(n => n.onclick = () => { it.refs.splice(+n.dataset.del, 1); dirty(); render(); });
+    el.querySelectorAll('[data-add]').forEach(n => n.onclick = () => {
+      const c = cands[+n.dataset.add];
+      (it.refs ||= []).push({path:c.path, label:c.label || c.path, role:c.role || 'reference'}); dirty(); render();
+    });
+    const d = el.querySelector('[data-drop]');
+    d.ondragover = e => { e.preventDefault(); d.classList.add('over'); };
+    d.ondragleave = () => d.classList.remove('over');
+    d.ondrop = async e => {
+      e.preventDefault(); d.classList.remove('over');
+      for (const file of e.dataTransfer.files) {
+        d.textContent = 'uploading...';
+        const r = await (await fetch(`/api/upload?item=${encodeURIComponent(it.id)}&name=${encodeURIComponent(file.name)}`, {method:'POST', body:file})).json();
+        if (r.ok) (it.refs ||= []).push({path:r.path, label:'added by you: ' + file.name, role:'reference'});
+      }
+      await save(); render();
+    };
+    wireZoom(el);
+    box.appendChild(el);
+  });
+}
+// candidate thumbnails add on click, so they do not zoom
+function wireZoom(el) { el.querySelectorAll('img[data-zoom]').forEach(n => { if (!n.closest('[data-add]')) n.onclick = () => zoom(n.dataset.zoom); }); }
+load();
+</script>
+</body>
+</html>

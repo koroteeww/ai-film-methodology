@@ -1,0 +1,17 @@
+{
+ "_note": "Sample config for the 23-shot example in this folder, not a rule. A real ~5-minute film can have far more shots (ours had 56): set shot_count, the runtime window and the share limits from your own rules. Prices are approximate platform credits per generated second, late 2026 (Seedance 2.5 at 720p, about 7 credits/s; see docs/04); read the live price before you budget. The 15% real-footage cap is an example value; set it from your rules. max_real_plus_hybrid_share is optional (null = not checked).",
+ "content_s": [270, 330],
+ "shot_count": [18, 40],
+ "max_real_share": 0.15,
+ "max_real_plus_hybrid_share": null,
+ "min_ai_share": 0.60,
+ "takes": 1,
+ "budget_cap": 2500,
+ "currency": "credits",
+ "price_per_second": {
+  "AI":  {"720p": 7},
+  "HYB": {"720p": 7}
+ },
+ "flat_fee_per_run": {},
+ "required_fields": ["tag", "fallback"]
+}
