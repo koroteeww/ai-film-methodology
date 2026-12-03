@@ -34,7 +34,7 @@ Cost so far: <LEDGER>.
   {
     "start": 0.0,
     "dur": 0.0,
-    "kind": "INTRO | CARD | CLIP | STILL | REAL",
+    "kind": "AI | REAL | HYB | STILL | CARD (the shot-list kinds; add INTRO only if your rules require an opening clip)",
     "shot": "<SHOT ID or DISCLOSURE / ENDCARD / CREDITS>",
     "asset": "<ASSET ID>",
     "label": "<SHOT + ASSET + TITLE>",
@@ -66,7 +66,7 @@ window.FILM = {
   music: { "<CUE>": "<RELATIVE PATH>" },
   disclosure: "<CARD TEXT>", endcard: "<CARD TEXT>",
   shots: [{
-    id: "<SHOT ID>", act: 1, title: "<TITLE>", start: 0, dur: 0, kind: "AI | REAL | STILL | CARD",
+    id: "<SHOT ID>", act: 1, title: "<TITLE>", start: 0, dur: 0, kind: "AI | REAL | HYB | STILL | CARD",
     frame: "<RELATIVE PATH TO FRAME OR CLIP>",
     move: { cam: "push | pan | static", s0: 1.0, s1: 1.08 },
     beats: [[0, 3, "<BEAT CAPTION>"]],
@@ -118,24 +118,24 @@ Not shown as text, by design: <LIST>
 
 ```json
 [
-  { "start": 0.0,  "dur": 3.0, "kind": "CARD",  "shot": "SH01", "asset": "CARD-TITLE", "label": "SH01 title", "text": "The Keeper's Daughter" },
-  { "start": 3.0,  "dur": 8.0, "kind": "CLIP",  "shot": "SH02", "asset": "V-SH02", "label": "SH02 Tea misses the cup", "text": "" },
-  { "start": 11.0, "dur": 9.5, "kind": "CLIP",  "shot": "SH03", "asset": "V-SH03", "label": "SH03 Mara sees it", "text": "" },
-  { "start": 20.5, "dur": 4.0, "kind": "REAL",  "shot": "SH04", "asset": "REAL-01", "label": "SH04 Waves on the harbour wall", "text": "" },
-  { "start": 24.5, "dur": 5.0, "kind": "STILL", "shot": "SH05", "asset": "F-SH05", "label": "SH05 Ticket under the sugar tin", "text": "" }
+  { "start": 0.0,  "dur": 5.0,  "kind": "CARD", "shot": "SH01", "asset": "CARD-TITLE", "label": "SH01 title", "text": "The Keeper's Daughter" },
+  { "start": 5.0,  "dur": 8.0,  "kind": "REAL", "shot": "SH02", "asset": "REAL-01", "label": "SH02 Harbour at dawn", "text": "" },
+  { "start": 13.0, "dur": 14.0, "kind": "AI",   "shot": "SH03", "asset": "V-SH03", "label": "SH03 Mara packs a bag", "text": "" },
+  { "start": 27.0, "dur": 12.0, "kind": "AI",   "shot": "SH04", "asset": "V-SH04", "label": "SH04 Tomas sets two cups by feel", "text": "" },
+  { "start": 39.0, "dur": 15.0, "kind": "AI",   "shot": "SH05", "asset": "V-SH05", "label": "SH05 The ferry leaves at six", "text": "" }
 ]
 ```
 
 **Cut list:**
 
 ```text
-0:00.0  SH01  3.0  CARD   Title card
-0:03.0  SH02  8.0  AI     Tea misses the cup
-0:11.0  SH03  9.5  AI     Mara sees it
-0:20.5  SH04  4.0  REAL   Waves on the harbour wall
-0:24.5  SH05  5.0  STILL  Ticket under the sugar tin
+0:00.0  SH01   5.0  CARD   Title card
+0:05.0  SH02   8.0  REAL   Harbour at dawn
+0:13.0  SH03  14.0  AI     Mara packs a bag
+0:27.0  SH04  12.0  AI     Tomas sets two cups by feel
+0:39.0  SH05  15.0  AI     The ferry leaves at six
 ...
-TOTAL 300.0 s
+TOTAL 280.0 s
 ```
 
 **Cards:**
@@ -143,7 +143,7 @@ TOTAL 300.0 s
 ```json
 [
   { "shot": "SH02", "at": 0.4, "dur": 3.0, "style": "stamp", "lines": ["The island. Dawn."] },
-  { "shot": "SH37", "at": 0.4, "dur": 3.0, "style": "stamp", "lines": ["Ferry, 6:00"] }
+  { "shot": "SH15", "at": 0.4, "dur": 3.0, "style": "stamp", "lines": ["Ferry, 6:00"] }
 ]
 ```
 
@@ -151,8 +151,8 @@ TOTAL 300.0 s
 
 | # | From | To | Subtitle | Overlap? |
 |---|---|---|---|---|
-| 1 | 0:14.2 | 0:16.1 | You missed the cup again. | no |
-| 2 | 0:41.0 | 0:43.6 | Your ferry's at six. Don't miss it. | no |
+| 1 | 0:44.2 | 0:46.1 | The ferry leaves at six. (SH05) | no |
+| 2 | 1:38.0 | 1:41.2 | How long have you been doing it blind? (SH10) | no |
 
 ---
 

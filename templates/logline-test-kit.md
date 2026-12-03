@@ -70,28 +70,28 @@ No right answers. Thanks!
 Hi! Quick favour, 2 minutes. I am choosing between ideas for a short film:
 about 5 minutes, a few short spoken lines, images made with AI.
 
-1. A storm cuts a lighthouse off from the mainland, and the keeper must choose between the lamp and a ship's radio call.
-2. A young woman with a ticket to a mainland job finds out her father, the lighthouse keeper, is going blind.
-3. An old keeper's last logbook entries, read as the light is switched off for good.
+1. When her father can no longer see the lamp, a young woman must choose between a job on the mainland and the light that has kept the harbour safe for 30 years.
+2. A father who taught his daughter to read the sea now needs her to read his logbook, and neither will say it aloud.
+3. A young woman packed for a mainland job finds out her father, the lighthouse keeper, is going blind; every ferry she does not take says something she cannot.
 
 Q1. Which one would you watch first, and why? (one sentence)
 Q2. Which one would you watch last, and why? (one sentence)
 Q3. What is the one you picked first really about? (one sentence)
 ```
 
-Version 2 lists the same ideas in the order 3, 1, 2.
+Version 2 lists the same ideas in the order 3, 1, 2. The key (kept by the sender only): 1 = A. The Last Watch, 2 = B. Lamp Lessons, 3 = C. The Ferry Ticket, the three concepts from [docs/01](../docs/01-story-development.md#3-three-concepts-and-a-rubric).
 
 **Answers (decoded):**
 
 | Respondent | Gender / age / field | Version | First | Last | "Really about" |
 |---|---|---|---|---|---|
-| R1 | F / 34 / nurse | 1 | B | C | "Whether you owe your parents your life." |
-| R2 | M / 52 / engineer | 2 | A | C | "Duty versus saving people." |
-| R3 | F / 23 / student | 1 | B | A | "Leaving home when someone needs you." |
-| R4 | M / 41 / teacher, native English | 2 | B | C | "Letting go of a parent." |
-| R5 | F / 29 / designer | 1 | C | A | "The end of a job and a way of life." |
+| R1 | F / 34 / nurse | 1 | C | B | "Whether you owe your parents your future." |
+| R2 | M / 52 / engineer | 2 | A | B | "Duty versus saving people." |
+| R3 | F / 23 / student | 1 | C | A | "Leaving home when someone needs you." |
+| R4 | M / 41 / teacher, native English | 2 | C | B | "Letting go of a parent." |
+| R5 | F / 29 / designer | 1 | B | A | "A father and daughter swapping roles." |
 
-**Reading.** Firsts: A 1, B 3, C 1. Lasts: A 2, B 0, C 3. Winner: B. The "really about" answers for B all name leaving or letting go, which is what we intend. Three of the B answers use family words; none uses "interesting". Keep the logline.
+**Reading.** Firsts: A 1, B 1, C 3. Lasts: A 2, B 3, C 0. Winner: C. The "really about" answers for C all name leaving or letting go, which is what we intend. Three of the C answers use family words; none uses "interesting". Keep the logline.
 
 ---
 
@@ -101,5 +101,5 @@ Version 2 lists the same ideas in the order 3, 1, 2.
 2. **Swap the order.** People pick the first item more often. Two versions with rotated order, alternated per respondent, remove most of that bias. Keep the key only with the sender.
 3. **Ask exactly three questions.** First, last, and "what is it really about". More questions turn a gut reaction into an essay and slow replies down.
 4. **The meaning check beats the vote.** If a winning idea is retold with the wrong meaning, fix the logline even though it won. A retelling that matches your intent is the real pass.
-5. **State only the format.** The context line gives length, dialogue level and "made with AI". Do not say it is based on a true story or on your life; that changes how people answer.
+5. **State only the format.** The context line gives length, dialogue level and "made with AI". Do not say whether it is fiction or drawn from real events, or who made it; that changes how people answer.
 6. **Listen for emotional words.** Answers like "my dad" or "sad" predict that strangers will feel something. "Clever" and "interesting" predict polite attention.

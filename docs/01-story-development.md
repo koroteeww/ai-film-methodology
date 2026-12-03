@@ -12,11 +12,11 @@ In the project, story work took about the first half of an eleven-day schedule, 
 |---|---|
 | 1 | Contest rules read, the source material inventoried |
 | 2-3 | The source archive mined into a fact base; first scenarios; a production plan |
-| 4 | Jury research; three concepts written and scored; a blind logline test kit prepared; three test clips generated (about 100 credits) |
+| 4 | Jury research; three concepts written and scored; a blind logline test kit prepared; a capped platform pilot with three test clips ([04, section 2](04-video-generation.md#2-pilots-before-mass-generation)) |
 | 5-6 | The author watched the test clips as a stranger and could not follow them; the script rewritten with spoken lines; deep research on model prompting and drama craft; a rules file distilled from it |
 | 7 | Materials digest, treatment bake-off, simulated review rounds (doc 02) |
 | 8 | The author's notes forced a spine rebuild |
-| 9-11 | Frames approved, clips, score, edit, submission |
+| 9-11 | Frames approved, clips, score, edit, delivery |
 
 If you are an agent: do the steps below in this order. Do not write a full script before the spine page is approved by the human author.
 
@@ -26,7 +26,7 @@ If the film is based on true events, the first job is a fact base: every true th
 
 ### Mining the source archive
 
-The true events behind our film were documented in years of written notes. We had an LLM mine them with strict rules. The prompt skeleton is in [templates/archive-mining-prompts.md](../templates/archive-mining-prompts.md). The rules that mattered:
+If your film is based on true events documented in written notes, have an LLM mine them with strict rules. The prompt skeleton is in [templates/archive-mining-prompts.md](../templates/archive-mining-prompts.md). The rules that mattered:
 
 - **Only what is written.** If the notes do not say it, the answer is `NOT FOUND`. No guessing, no filling gaps.
 - **Cite every fact:** note name and date.
@@ -48,14 +48,14 @@ Every beat, shot and spoken line carries a tag, and the tag survives every rewri
 
 | Tag | Meaning | Example ("The Keeper's Daughter", treated as if based on a real family) |
 |---|---|---|
-| fact | Documented, with a source | Tomas kept the light for 30 years (logbook) |
-| staged image of a fact | A new picture of something that did happen | Tomas misreading the logbook at night (he did lose his sight; this exact moment is staged) |
-| real words | A line a real person actually said | Mara: "I'll come back every weekend." |
-| real | Footage or audio we have | A phone clip of the real harbour |
-| invented | Must be labelled in the disclosure | The ferry captain is a composite character |
-| private | Never on screen | Tomas's medical records, the family's finances |
+| `fact` | Documented, with a source | Tomas kept the light for 30 years (logbook) |
+| `staged-fact` | A staged image or line for something that did happen | Tomas misreading the logbook at night (he did lose his sight; this exact moment is staged) |
+| `own-words` | A line a real person actually said | Mara: "I'll come back every weekend." |
+| `real` | Footage or audio we have | A phone clip of the real harbour |
+| `invented` | Must be labelled in the disclosure | The ferry captain is a composite character |
+| `private` | Fact base only; never on screen | Tomas's medical records, the family's finances |
 
-Two rules came out of using the tags:
+The same tag names are used in the shot list, the shot cards and the checker ([shot-card.md](../templates/shot-card.md)). Two rules came out of using the tags:
 
 - **A label can go on an image but not on a spoken line.** If a fact is uncertain, the dialogue uses the safer, less specific wording; the picture can carry a "reconstruction" caption.
 - **A staged image is never a new event.** Keep the real chronology. Do not manufacture obstacles (invented refusals, arguments, accidents) about real people.
@@ -68,7 +68,7 @@ We used research agents three ways. Summarize their output in your own rules fil
 
 A deep-research prompt on short-film craft for a film with little or no dialogue. Skeleton: [templates/deep-research-screenwriting-prompt.md](../templates/deep-research-screenwriting-prompt.md). What made the prompt work:
 
-- a **role** (a team: dramaturg, editor, prompt engineer) and full project context, plus "do not research my life";
+- a **role** (a team: dramaturg, editor, prompt engineer) and full project context, plus "do not research the people in the story";
 - **the concrete problem you observed** (for us: a test viewer could not tell who anyone was);
 - **named primary sources** to read first and **numbered questions** (show-don't-tell, montage, short structure, motifs, rhythm, music and silence, AI-film failure modes);
 - **a strict output format:** a rulebook (rule / why / how / example), playbooks, a shot-card template, a traps list, a yes/no checklist;
@@ -78,15 +78,15 @@ A later three-track version added model prompting and the vendor's prompt-optimi
 
 ### Jury research
 
-A research agent read the contest's official page, terms and FAQ, and press about the previous edition. Lessons:
+A research agent read the contest's official page, terms and FAQ, and any press about earlier editions. Lessons:
 
-- **Separate confirmed criteria from third-party weightings.** The official pages listed storytelling, originality, character development, structure, visual creativity and use of AI, plus emotional impact, technical execution (including character consistency), sound and theme relevance. Percentage weights found on third-party sites were labelled unconfirmed and never treated as fact.
+- **Separate confirmed criteria from third-party weightings.** The official pages listed about ten criteria (story, originality, character, structure, visual and technical craft, sound, theme fit, use of the tools). Percentage weights found on third-party sites were labelled unconfirmed and never treated as fact.
 - **Check who sees your film first.** Terms may let screeners cut entries before the jury. If jury names are not published, design for a generic expert panel.
 - **Study strong past entries for shape, not style.** The best-received films we studied shared a pattern: a small story, one main character, one moral turn, an object as a witness, and AI serving the story. None tried to cover years of events. This one finding made us drop our first script, a long chronicle told in chapters.
 
 ### Audit the research against your fact base
 
-Reports are confident and sometimes wrong for your project. Ours repeated an unverified detail that had come from our own brief, reordered real events for drama, and proposed back-view shots that broke a face rule. Keep a "what we do not take" table: claim, why it is rejected, the correction. Then write a short rules file with an explicit precedence order: **the author's hard rules > the research digest > earlier notes.** State in it that none of the proposed prompts had been rendered yet.
+Reports are confident and sometimes wrong for your project. Ours repeated an unverified detail that had come from our own brief, reordered documented events for drama, and proposed back-view shots that broke a face rule. Keep a "what we do not take" table: claim, why it is rejected, the correction. Then write a short rules file with an explicit precedence order: **the author's hard rules > the research digest > earlier notes.** State in it that none of the proposed prompts had been rendered yet.
 
 ## 3. Three concepts and a rubric
 
@@ -94,7 +94,7 @@ Do not polish one idea. Write three contrasting concepts from the same fact base
 
 Each one-pager states: logline, the viewer's dramatic question, what the viewer gets, a ~130-word synopsis, a beat table (time, what happens, value before -> after), what to take or cut from the current draft, music, fact status per beat, risks, variants.
 
-Before writing a concept from a true story, map each documented fact to the drama it carries (distance, cost, a gesture instead of presence, role reversal). **If the central conflict is not documented, the concept cannot be made honestly.** Score it low on "enough facts without invention", however good it sounds.
+Before writing a concept from a true story, map each documented fact to the drama it carries (in the example film: a ferry timetable is a deadline, failing sight is a secret, a lens cleaned by touch is pride, a cloth changing hands is trust). **If the central conflict is not documented, the concept cannot be made honestly.** Score it low on "enough facts without invention", however good it sounds.
 
 Example, "The Keeper's Daughter":
 
@@ -102,7 +102,7 @@ Example, "The Keeper's Daughter":
 |---|---|---|
 | A. The Last Watch | Duty | When her father can no longer see the lamp, Mara must choose between the job offer on the mainland and the light that has kept the harbour safe for 30 years. |
 | B. Lamp Lessons | Role reversal | A father who taught his daughter to read the sea now needs her to read his logbook, and neither will say it aloud. |
-| C. The Ferry Ticket | Couple | Mara's partner waits on the mainland with a flat and a date; every ferry she does not take says something she cannot. |
+| C. The Ferry Ticket | Rival offer | A mainland job will hold Mara's place until the end of the month; every ferry she does not take says something she cannot. |
 
 ### The rubric
 
@@ -165,7 +165,7 @@ What we actually did: we planned the 60-second test with strangers. Before it, t
 
 - In the first 30 seconds, establish who the hero is, who the other main person is, why the hero is alone, and what the hero wants.
 - **Name each person aloud once, and caption them, before you animate them.** Matching faces or gestures do not explain family relations. Example: Mara, over an old photo: "My father, the year he took the light." Caption: `TOMAS - keeper since 1994`.
-- Scope for 5-6 minutes: about four named people and three time layers. Return to one orienting anchor (the same logbook page, the same window) before each time change.
+- Scope for 5-6 minutes: a handful of named people and two or three time layers. Return to one orienting anchor (the same logbook page, the same window) before each time change.
 - If a close-up is meaningful only to someone who knows the backstory, the event in front of it is missing.
 
 ## 6. Drama and dialogue rules
@@ -176,16 +176,16 @@ What we actually did: we planned the 60-second test with strangers. Before it, t
 - **Every act has one value change** (state A -> state B), ideally one verb.
 - **Emotion as a decision, not an adjective:** action verb plus resistance. "Reaches for the ferry ticket -> stops -> folds it -> puts it under the lamp."
 - **Event -> reaction -> choice** in every important shot. A visible stimulus comes before every reaction.
-- **Objects change meaning.** Plant plainly, develop in a new context, pay off through action. In five minutes only about three motifs get a full arc. Example: the logbook is Tomas's pride (act 1), the proof he can no longer see (act 2), the thing Mara writes in for him (act 3).
-- **The low point removes the old strategy,** not just the mood: Tomas's "I can still do it alone" ends the night the lamp stays dark.
-- **End on changed behaviour, then stop.** No statistics or captions after the ending; those belong in the submission form.
+- **Objects change meaning.** Plant plainly, develop in a new context, pay off through action. In five minutes only about three motifs get a full arc. Example: the lens cloth is Tomas's routine (SH09), the proof he can no longer see when Mara takes it from him (SH13), and the thing they hold together at the end (SH22).
+- **The low point removes the old strategy,** not just the mood: Tomas's "The light doesn't need my eyes" (SH11) ends when Mara takes the cloth and he lets her (SH13-SH14).
+- **End on changed behaviour, then stop.** No statistics or captions after the ending; those belong in the entry form.
 
 ### Dialogue
 
 - Lines are **addressed to someone or something in the scene,** not to the lens. A line that lists facts to camera reads as a report or a lecture.
 - **Clear on one hearing.** A metaphor that needs decoding fails in a short film. Offer the author A/B/C alternatives plus a free slot.
 - **Short lines carry facts; actions carry subtext.** "Your turn to wind it." beats a speech about inheritance.
-- **Tag every line:** real words / dramatized situation (kept only if the author confirms it happened that way) / imagined (only in a clearly marked imagined moment) / real recording / cut-first.
+- **Tag every line** with the same tags: `own-words` (what a real person said), `staged-fact` (a dramatized line in a situation the author confirms happened), `invented` (only in a clearly marked imagined moment), `real` (a real recording). Keep a separate cut-first order.
 
 ### Budgets
 
@@ -200,13 +200,13 @@ What we actually did: we planned the 60-second test with strangers. Before it, t
 
 Keep a "cut first" order for lines. When over budget, **cut words before seconds.** Our first full draft was at about 155 words, over the 150 ceiling; a dialogue pass brought it to 143.
 
-Example line ledger, "The Keeper's Daughter":
+Example line ledger, "The Keeper's Daughter" (tags shown as if the film were based on a real family; in [tools/examples](../tools/examples/shotlist.csv) it is fiction, so every shot there is `invented`):
 
 | Shot | Speaker | Line | Tag | Words | ~Seconds |
 |---|---|---|---|---|---|
-| SH04 | TOMAS | "Read me the wind." | dramatized | 4 | 2 |
-| SH11 | MARA | "They want me Monday." | real words | 4 | 2 |
-| SH19 | TOMAS | "Go. The light knows the way." | dramatized | 6 | 3.5 |
+| SH05 | MARA | "The ferry leaves at six." | own-words | 5 | 3 |
+| SH11 | TOMAS | "The light doesn't need my eyes." | staged-fact | 6 | 3.5 |
+| SH20 | TOMAS | "You forgot something?" | invented | 3 | 2 |
 
 ## 7. From spine to runtime
 
@@ -220,9 +220,9 @@ Example spine core:
 |---|---|
 | Want | Mara: take the mainland job. Tomas: keep the light himself |
 | Need | Mara: stop choosing between leaving and loving. Tomas: let someone help |
-| Lowest point | The night the lamp stays dark and a boat waits off the harbour |
-| Choice | Mara climbs to the LAMP ROOM and lights it with him, then books a later ferry and trains a relief keeper |
-| Opening / closing image | Tomas winding the lamp alone / Mara on the FERRY DECK, the light turning behind her |
+| Lowest point | The night in the LAMP ROOM: he cleans the lens by touch and says the light doesn't need his eyes (SH09-SH11) |
+| Choice | At the ferry horn, Mara picks up her bag and walks back down the gangway (SH18) |
+| Opening / closing image | Tomas setting two cups by feel (SH04) / two hands on one cloth in the LAMP ROOM at dusk (SH22) |
 
 Treatments (one level more detailed than the spine) use [templates/treatment-outline.md](../templates/treatment-outline.md); doc 02 explains how three of them competed.
 
@@ -234,14 +234,14 @@ Treatments (one level more detailed than the spine) use [templates/treatment-out
 - **Trim montage shots first, never turning points.**
 - Keep the content above the contest's minimum with a margin; one of our fixes could not be afforded because cutting one shot would have dropped the film below the contest's minimum runtime.
 
-Real numbers: the rebuilt script came to 51 shots and 300 seconds of content; after the author's notes on the animatic the submitted film was 56 shots and about 5:33.
+Real numbers: the rebuilt script came to 51 shots and 300 seconds of content; after the author's notes on the animatic the final cut was 56 shots and about five and a half minutes.
 
 ## 8. True-story ethics
 
-These rules came from the author and from our contest's terms. Where a rule is a requirement, it is because those terms said so; check your own contest's terms.
+These rules came from the author and from contest terms we read. Where a rule is a requirement, it is because the terms said so; check your own.
 
 - **No invented facts presented as real.** Small dramatized lines are fine if the author confirms the situation happened.
-- **Invented characters are tagged and disclosed.** Our contest's terms required an AI disclosure; the disclosure card had to stay literally true, so it was updated each time the script added something staged or invented (see [07. Provenance, consent and rules](07-provenance-consent-rules.md)).
+- **Invented characters are tagged and disclosed.** Contest terms often require an AI disclosure. The disclosure card had to stay literally true, so it was updated each time the script added something staged or invented (see [07. Provenance, consent and rules](07-provenance-consent-rules.md)).
 - **Real third parties are not named or shown.** Sensitive real events (money, legal matters, conflict) become a soft image or are dropped; any on-screen claim needs proof you could show.
 - **Imagined words of real people who cannot confirm them** only in a clearly marked imagined moment, never presented as their real voice.
 - **Stand-in locations and props, and AI touch-ups of real footage, are normal filmmaking.** They are not lies, as long as the event they show happened.

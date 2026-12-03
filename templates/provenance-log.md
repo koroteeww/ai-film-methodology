@@ -67,9 +67,9 @@ shot,approved_file,source,model,reported,job,date,cost,refs,prompt
 ## 5. AI-share table (computed from the edit timeline by seconds)
 
 ```markdown
-| Category | Seconds | % of content | Counts as <REQUIRED MODEL> output? |
+| Category | Seconds | % of content | Counts toward any required share? |
 |---|---|---|---|
-| <REQUIRED MODEL> clips | | | yes |
+| <MAIN VIDEO MODEL> clips | | | <PER RULES> |
 | Other video model clips | | | no / declare |
 | AI stills (with camera move) | | | <PER RULES> |
 | Hybrid tools (performance transfer etc.) | | | declare |
@@ -87,38 +87,40 @@ Audio by source: music <TOOL>, native model audio <S>, SFX <SOURCE + LICENCE>, r
 **Log lines:**
 
 ```json
-{"file": "gens/SH03/F-SH03__nano-banana-pro__demo0011.png", "model": "nano-banana-pro", "reported": "nano-banana-pro", "job_id": "<job id from the platform>", "time": "2026-05-06T10:14:00", "cost": 6, "prompt": "prompts_act1.md#v3", "refs": ["MARA-1", "TOMAS-1", "MARA-C1", "SET-1"], "note": "approved on board, round 2", "id": "F-SH03", "shot": "SH03", "mode": "image", "res": "2k", "dur_s": 0, "result": "ok", "used": true}
-{"file": "clips/SH03/SH03-take1__seedance-2.5__demo0012.mp4", "model": "seedance-2.5", "reported": "seedance-2.5", "job_id": "<job id from the platform>", "time": "2026-05-08T16:40:00", "cost": 70, "prompt": "prompts_video_act1.md#v2", "refs": ["F-SH03", "MARA-1", "mara_voice_sample_calm.wav"], "note": "redo 6-10 s only", "id": "V-SH03", "shot": "SH03", "mode": "i2v", "res": "720p", "dur_s": 10, "result": "bad: Tomas looks straight at Mara", "used": false}
+{"file": "gens/SH05/F-SH05__nano-banana-pro__demo0011.png", "model": "nano-banana-pro", "reported": "nano-banana-pro", "job_id": "<job id from the platform>", "time": "2026-05-06T10:14:00", "cost": 2, "prompt": "prompts_act1.md#v3", "refs": ["MARA-1", "TOMAS-1", "MARA-C1", "SET-1"], "note": "approved on board, round 2", "id": "F-SH05", "shot": "SH05", "mode": "image", "res": "2k", "dur_s": 0, "result": "ok", "used": true}
+{"file": "clips/SH05/SH05-take1__seedance-2.5__demo0012.mp4", "model": "seedance-2.5", "reported": "seedance-2.5", "job_id": "<job id from the platform>", "time": "2026-05-08T16:40:00", "cost": 105, "prompt": "prompts_video_act1.md#v2", "refs": ["F-SH05", "MARA-1", "mara_voice_sample_calm.wav"], "note": "retake card: change 8-15 s only", "id": "V-SH05", "shot": "SH05", "mode": "i2v", "res": "720p", "dur_s": 15, "result": "bad: Tomas turns to face Mara", "used": false}
 ```
 
 **PROVENANCE.csv (two rows; the second approved file is real footage, so it is not in the log):**
 
 ```csv
 shot,approved_file,source,model,reported,job,date,cost,refs,prompt
-SH03,frames/SH03/SH03_frame_APPROVED.png,gens/SH03/F-SH03__nano-banana-pro__demo0011.png,Nano Banana Pro,nano-banana-pro,<job id>,2026-05-06T10:14:00,6,MARA-1; TOMAS-1; MARA-C1; SET-1,prompts_act1.md#v3
-SH04,frames/SH04/SH04_waves_APPROVED.mp4,,,,,,,,
+SH05,frames/SH05/SH05_frame_APPROVED.png,gens/SH05/F-SH05__nano-banana-pro__demo0011.png,Nano Banana Pro,nano-banana-pro,<job id>,2026-05-06T10:14:00,2,MARA-1; TOMAS-1; MARA-C1; SET-1,prompts_act1.md#v3
+SH02,frames/SH02/SH02_harbour_APPROVED.mp4,,,,,,,,
 ```
 
-`PROVENANCE.md` then lists `frames/SH04/SH04_waves_APPROVED.mp4` under **Not traced to the log**; you note by hand that it is real footage (phone camera, 2026-05-04).
+`PROVENANCE.md` then lists `frames/SH02/SH02_harbour_APPROVED.mp4` under **Not traced to the log**; you note by hand that it is real footage (phone camera, 2026-05-04).
 
 **AI-share table:**
 
-| Category | Seconds | % | Counts as Seedance output? |
-|---|---|---|---|
-| Seedance 2.5 clips (34 shots) | 266 | 88.7% | yes |
-| Seedance 2.0 fast clips (3 fallback shots) | 15 | 5.0% | yes |
-| AI stills with camera move (SH05, SH30) | 9 | 3.0% | no (AI image, declared) |
-| Real footage (SH04) | 4 | 1.3% | no |
-| Title and end cards | 6 | 2.0% | excluded |
-| **Total content** | **300** | **100%** | Seedance 93.7% |
+Same numbers as [docs/07, section 5](../docs/07-provenance-consent-rules.md#5-the-ai-share-table) (the 23-shot example in [tools/examples](../tools/examples/shotlist.csv)):
 
-Audio: music Suno (instrumental, 4 tracks); dialogue native Seedance 2.5 audio conditioned on the performer's consented voice sample; ambience native model audio; real sound 4 s (waves).
+| Category | Seconds | % | Counts toward an AI-video share? |
+|---|---|---|---|
+| Seedance 2.5 clips (18 shots) | 231 | 82.5% | yes |
+| Seedance 2.0 fast clip (SH06) | 6 | 2.1% | yes |
+| Hybrid: real sea restyled by AI (SH12) | 8 | 2.9% | per rules; declared |
+| Real footage (SH02; 4 s inside SH17) | 12 | 4.3% | no |
+| Title, disclosure and credits cards (SH01, SH23) | 23 | 8.2% | per rules |
+| **Total content** | **280** | **100%** | AI video incl. hybrid 87.5% |
+
+Audio: music Suno (instrumental, 4 tracks); dialogue native Seedance 2.5 audio conditioned on the performer's consented voice sample; ambience native model audio; real sound 12 s (harbour and sea).
 
 ---
 
 ## Notes from use
 
-1. **Start on day one.** Model in the file name, a sidecar .txt with the prompt, a JSONL log line and the platform's request file with the job ID, from the very first test. Reconstructing provenance later is slow and incomplete.
+1. **Start on day one.** Model in the file name, a sidecar .txt with the prompt, a JSONL line in `gens/log.jsonl`, a readable line in `gens/LOG.md` and the platform's request file with the job ID, from the very first test. Reconstructing provenance later is slow and incomplete.
 2. **Requested model and reported model can differ.** Log both. A platform may route a job to another version than the one you picked.
 3. **Trace approved files by content hash.** Approved copies get renamed; the provenance script matched them back to the original generation by checksum, then joined prompts and references from request files and the review queue, and listed untraced items explicitly.
 4. **Never touch the originals.** Do not re-save, re-encode, trim, crop or screenshot them; work on copies. Contests may ask for raw generations after submission, and platform results can expire in about a week, so download everything immediately, bad takes included.

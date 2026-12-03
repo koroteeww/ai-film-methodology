@@ -31,7 +31,7 @@ We did not pick one image model for everything. We ran a side-by-side round on t
 | Empty set plates and landscapes | Seedream v5 Pro | Clean, consistent light; no faces needed |
 | Quick composition drafts | A free model, text only | Composition only; no face photos uploaded; the final is remade with references |
 
-**How the comparison worked.** For each new face anchor we sent the same prompt and the same reference photos to two or three models, one image each, and put the results side by side on the review board as labelled pictures (A, B, C). The human picked the best likeness. A round of 2 anchors on 3 models cost about 12 platform credits. A round of about 30 frames was quoted at 60-110 credits (about 1.75-2.5 credits per image on the platform we used, late 2026; prices change, check the button before you press it).
+**How the comparison worked.** For each new face anchor we sent the same prompt and the same reference photos to two or three models, one image each, and put the results side by side on the review board as labelled pictures (A, B, C). The human picked the best likeness. A round of 2 anchors on 3 models cost about 12 platform credits. A round of about 30 frames was quoted at about 60 credits and up: about 2 credits per image on the platform we used (late 2026; some models cost more, prices change, check the button before you press it).
 
 **No model wins every face.** On one shot the strongest model drew a real person's face badly twice in a row, with good references both times. The fix was not a third try: see section 8.
 
@@ -117,10 +117,13 @@ Generate each location as an **empty plate**, approve it, and reuse it as a refe
 
 | Set | Used in shots |
 |---|---|
-| KITCHEN-EVENING | SH03, SH04, SH11 |
-| HARBOUR-DUSK | SH07, SH08 |
-| LAMP-ROOM-NIGHT | SH14, SH15, SH16 |
-| FERRY-DECK-MORNING | SH20, SH21 |
+| KITCHEN-DAWN | SH03, SH04, SH05, SH06, SH07 |
+| LAMP-ROOM-NIGHT | SH08, SH09, SH10, SH11, SH12, SH13, SH14 |
+| FERRY-DECK-MORNING | SH15, SH16, SH17, SH18 |
+| HARBOUR-MORNING | SH19, SH20, SH21 |
+| LAMP-ROOM-DUSK | SH22 |
+
+(Shot IDs follow the example shot list in [tools/examples/shotlist.csv](../tools/examples/shotlist.csv); SH02 is real footage and needs no plate.)
 
 We used Seedream v5 Pro for plates, 16:9, 2K.
 
@@ -147,7 +150,7 @@ No text, letters, numbers, logos, brands, flags or signs.
 
 Add any project-specific bans after it. For example, if your rules ban religious buildings, write that out in every outdoor prompt ("no church, no steeple, no religious buildings"): image models added such buildings to outdoor shots unasked.
 
-**Write both lines out in full in every prompt.** Our prompt files once ended with the placeholder `+ shared look + ban line`. Pasted as-is, the model would have received the words "ban line". The static prompt check caught it in 19 prompts (see [04-video-generation.md](04-video-generation.md), section 5).
+**Write both lines out in full in every prompt.** Our prompt files once ended with the placeholder `+ shared look + ban line`. Pasted as-is, the model would have received the words "ban line". The static prompt check caught it in 19 prompts (see [04, section 7](04-video-generation.md#7-static-prompt-check-before-spending)).
 
 ### No text, ever
 
@@ -180,22 +183,22 @@ Add any project-specific bans after it. For example, if your rules ban religious
 Must NOT appear: <shot-specific bans>
 ```
 
-Example (example film, SH08):
+Example (example film, SH16):
 
 ```
 @Image1 = APPROVED MARA face anchor (face and hair only)
 @Image2 = APPROVED MARA-COAT (clothes only; ignore the face and the background)
-@Image3 = APPROVED HARBOUR-DUSK plate (set and light only)
+@Image3 = APPROVED FERRY-DECK-MORNING plate (set and light only)
 
-The same woman as @Image1 stands at the end of the stone pier from @Image3, wearing the
-navy wool coat from @Image2, one hand on the iron railing, the ferry ticket folded in the
-other hand at waist height. Front three-quarter view, medium shot, 50 mm lens, eye level.
-Dusk, low cold light from the sea, the lighthouse small in the background. Her brows are
-drawn together, jaw set, eyes on the water, mouth closed.
+The same woman as @Image1 stands at the rail of the ferry deck from @Image3, wearing the
+navy wool coat from @Image2, one hand on the iron railing, her packed bag at her feet.
+She looks back over her shoulder toward the island. Front three-quarter view, medium shot,
+50 mm lens, eye level. Early morning, low cold light from the sea, the lighthouse small in
+the background. Her brows are drawn together, jaw set, eyes on the lighthouse, mouth closed.
 cinematic, lightly stylised realism, soft painterly light, subtle 35mm film grain, shallow
 depth of field, gentle colour grade, 16:9. No text, letters, numbers, logos, brands, flags
 or signs.
-Must NOT appear: a printed ticket face, boat names, harbour signs.
+Must NOT appear: a printed ticket, boat names, harbour signs, other passengers' faces.
 ```
 
 ### Frames per shot
@@ -225,11 +228,11 @@ A re-face prompt: `Same picture as the first reference image. Replace only the f
 
 ## 8. The face-age failure and the fix
 
-**What happened.** About a day into frame generation, the author rated a batch of frames about 5 out of 10: a real person in the film looked much older in them than in life. Every frame built on that face anchor had inherited the problem.
+**What happened.** About a day into frame generation, a real person in the film rejected a batch of frames that made them look older. Every frame built on that face anchor had inherited the problem.
 
 **Why.**
 - The anchor prompt asked for age and fatigue cues: "tired eyes", "weathered skin", "realistic skin texture with pores, no beauty retouching". Each sounds like a harmless realism note. Together they aged the face.
-- The identity references were cold-light outdoor selfies.
+- The identity references were poorly lit.
 - The agent had generated the anchor and the frames without the person choosing the references or approving the anchor first.
 
 **The fix.**
@@ -240,7 +243,7 @@ A re-face prompt: `Same picture as the first reference image. Replace only the f
 5. A new anchor was made on three models side by side; the person approved one.
 6. Every frame built on the old anchor was re-faced (tag RE-FACE).
 
-**Edit real frames instead of redrawing faces.** For one shot there was a real video of the moment. The best image model drew the face twice; both were rejected ("awful", then worse). The fix that worked: take a still from the real video and use an editing model (Nano Banana Pro) to remove the other people and extend the frame. The real face stayed real. Rule: when a real photo or video of a moment exists, edit that source; do not redraw the face.
+**Edit real frames instead of redrawing faces.** For one shot there was a real video of the moment. The best image model drew the face twice; both were rejected ("awful", then worse). The fix that worked: take a still from the real video and use an editing model (Nano Banana Pro) to remove bystanders and extend the frame. The real face stayed real. Rule: when a real photo or video of a moment exists, edit that source; do not redraw the face.
 
 **But never put an AI version next to the real thing.** Do not cut an AI face of a person into the same moment where the real footage of them appears, and do not show an AI copy of a real object before its real reveal. The audience notices the swap.
 
@@ -250,7 +253,7 @@ A re-face prompt: `Same picture as the first reference image. Replace only the f
 
 Image-to-video models keep the first frame's expression. A smiling first frame reads as a smiling scene, even if the video prompt says "her face hardens".
 
-Three frames were rejected for this. In example-film terms: Tomas hiding fear while joking, which read as plain cheer; Mara's anger on the ferry deck, which looked mild; a goodbye that looked happy. The prompts had planned the change to happen during the motion. It did not.
+Frames were rejected for this more than once. In the example film it would look like this: Mara's SH05 frame, where she says the ferry leaves at six, starts with a relaxed half-smile, so the line plays as small talk; Tomas's SH11 frame smiles, so "The light doesn't need my eyes" plays as a joke. When a prompt plans the change to happen during the motion, it usually does not.
 
 **Rule:** for fear, anger or grief, write the target emotion into the image prompt with physical cues: brows, jaw, eyes, mouth. Start the motion from it. Never plan "polite, then hardens" when the point of the shot is the hard part.
 
@@ -263,7 +266,7 @@ Three frames were rejected for this. In example-film terms: Tomas hiding fear wh
 
 ## 10. Upscaling
 
-Our delivery target was 1080p. We generated video at 720p and upscaled once, at the end.
+Our delivery target was a higher resolution than we generated at (1080p is a common requirement). We generated video at 720p and upscaled once, at the end.
 
 - **What we planned:** an AI upscaler per clip. On our weak local GPU this would have taken hours, and AI upscalers can make faces look plastic.
 - **What we did:** ffmpeg, Lanczos scaling plus light sharpening, applied once to the edited film during the final export:
@@ -283,7 +286,7 @@ The same rule holds for stills: download the original file with the platform's b
 
 | What went wrong | What fixed it |
 |---|---|
-| The face anchor made a real person look much older than in life; every frame inherited it | Person chose the references; no age/fatigue words; anchor compared on 3 models and approved first; all frames re-faced |
+| A real person rejected frames that made them look older; every frame built on the anchor inherited it | Person chose the references; no age/fatigue words; anchor compared on 3 models and approved first; all frames re-faced |
 | The best model drew a real face badly twice | Edited a still from the real video instead of drawing the face |
 | Multi-view character collages confused the video model | One image per job: single portrait for the face, single image for the costume |
 | One reference was asked to carry place, light, coat and scarf | Split into two cropped references, one job each |

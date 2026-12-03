@@ -8,7 +8,7 @@ Examples use the invented example film **"The Keeper's Daughter"** (MARA, 28, an
 
 ## 1. Read the rules from primary sources
 
-Do this before you choose the story. In our project an existing film we wanted to enter failed four eligibility tests at once: too short, the wrong form, made with models the contest did not accept, and already published. Rules shape the story, the faces you may use and the footage you may include.
+Do this before you choose the story. A film you already have may fail several eligibility tests at once: too short, the wrong form, made with models the contest does not accept, or already published. Rules shape the story, the faces you may use and the footage you may include.
 
 ### Where the facts live
 
@@ -25,7 +25,7 @@ Tag every fact you write down with its source and the date you read it. Third-pa
 
 ### Read the form's source, not only its pages
 
-The human-readable pages left out things the form enforced. We opened the submission form's JavaScript bundle (the browser loads it anyway; search it for `maxWords`, `required`, `accept=`) and found requirements the pages never mentioned, including a step after submitting and word limits on the text fields.
+The human-readable pages left out things the form enforced. We opened the submission form's JavaScript bundle (the browser loads it anyway; search it for `maxWords`, `required`, `accept=`) and found requirements the pages never mentioned, such as word limits on the text fields.
 
 Read your own contest's rules (pages, terms and the form) for:
 
@@ -67,7 +67,7 @@ Re-read the rules shortly before production starts and again on submission day. 
 5. **Price table.** Live price against the number in your budget file. Check the vendor's formula against the site's own worked examples. We found our estimate for one tool counted input seconds twice and was about 1.7x too high.
 6. **Web announcements check.** Any extension, any FAQ change.
 
-Severity first matters here too. "The model share might drop under the floor if hybrid shots don't count and the intro counts" is a conditional risk with a cheap fix. Do not write it as "we are ineligible".
+Severity first matters here too. "A share might drop under a floor if some shot types are counted differently" is a conditional risk with a cheap fix. Do not write it as "we are ineligible".
 
 ---
 
@@ -77,19 +77,19 @@ Log every generation at the moment you download it. Doing it later does not work
 
 ### File naming and sidecars
 
-- **File name:** `<asset>__<model>__<job8>.<ext>`, where `job8` is the first 8 characters of the job ID. Example: `SH07__seedream-v5-pro__<job8>.png`. For a clip the asset ID carries the take: `SH07-take1__seedance-2.5__<job8>.mp4`. The same pattern is used in [../templates/provenance-log.md](../templates/provenance-log.md), [../templates/clip-qa-checklist.md](../templates/clip-qa-checklist.md) and the tool examples.
+- **File name:** `<asset>__<model>__<job8>.<ext>`, where `job8` is the first 8 characters of the job ID. Example: `SH03__gpt-image-2.6__<job8>.png`. For a clip the asset ID carries the take: `SH03-take1__seedance-2.5__<job8>.mp4`. The same pattern is used in [../templates/provenance-log.md](../templates/provenance-log.md), [../templates/clip-qa-checklist.md](../templates/clip-qa-checklist.md) and the tool examples.
 - **Sidecar:** a `.txt` next to each file with the model, job ID, credits, references used and the full prompt.
 - **One folder per asset**, holding every variant, including rejected ones.
 - **Originals stay untouched.** Never re-save, re-encode, crop or trim the downloaded file. Work on copies. Contests may ask for raw clips, and the originals may carry provenance metadata.
 
 ### The log line
 
-An append-only `log.jsonl`, one line per generation, plus a readable `LOG.md`. Our logger script is **not included** (tied to one platform; see [tools/README.md, "Not included"](../tools/README.md#not-included-and-why)); write the line by hand or with a few lines of code, and `tools/provenance.py` reads it.
+An append-only `gens/log.jsonl`, one line per generation, plus a readable `gens/LOG.md` (one human-readable line per generation: time, file, model, cost, verdict; the project layout in [AGENTS.md](../AGENTS.md#3-set-up-the-humans-project) has both). Our logger script is **not included** (tied to one platform; see [tools/README.md, "Not included"](../tools/README.md#not-included-and-why)); write the line by hand or with a few lines of code, and `tools/provenance.py` reads it.
 
 | Field | Meaning |
 |---|---|
 | `time` | ISO time of download |
-| `id` | Asset or shot ID (SH07, MARA-FACE) |
+| `id` | Asset or shot ID (SH03, MARA-FACE) |
 | `model` | The model you requested |
 | `reported` | The model the job record reports (they can differ: one image model reported an internal name; log both) |
 | `job_id` | Platform job ID |
@@ -116,22 +116,22 @@ Before you submit, produce one table: every approved frame and clip, traced back
 
 **How the trace works:**
 
-1. Approved copies are usually renamed (`SH07_frame_APPROVED.png`). Hash every approved file and every original. Match by content hash, not by name.
+1. Approved copies are usually renamed (`SH03_frame_APPROVED.png`). Hash every approved file and every original. Match by content hash, not by name.
 2. Join the matched original to its log line, its job request file (prompt and references) and the review-board card it was approved on.
 3. Write a CSV (full prompts) and a Markdown table (readable).
 4. **List untraced items explicitly.** Our table had early frames with a model and date but no job ID, because they were made before we logged job IDs. Name them and say why. Do not claim "all traced" unless it is true.
 
 | Column | Example (The Keeper's Daughter) |
 |---|---|
-| `shot` | SH07 |
-| `approved_file` | `frames/SH07/SH07_frame_APPROVED.png` |
+| `shot` | SH03 |
+| `approved_file` | `frames/SH03/SH03_frame_APPROVED.png` |
 | `source` | Original file name |
-| `model` | Seedream v5 Pro |
+| `model` | GPT Image 2.6 |
 | `reported` | Model name from the job record |
 | `job` | First 8 characters of the job ID |
 | `date` | ISO date and time |
-| `cost` | 2.5 |
-| `refs` | `MARA-FACE.png; LAMP-ROOM-SET.png` |
+| `cost` | 2 |
+| `refs` | `MARA-FACE.png; KITCHEN-DAWN.png` |
 | `prompt` | Full prompt text (CSV only) |
 
 These are the columns `tools/provenance.py` writes. Rebuild it with one command whenever approvals change. Never edit the table by hand.
@@ -142,23 +142,23 @@ These are the columns `tools/provenance.py` writes. Rebuild it with one command 
 
 Compute shares by seconds of the final edit timeline, not by shot count. Every second goes in exactly one row, so the rows sum to 100% and composite shots are not counted twice.
 
-**Example: "The Keeper's Daughter", 5:00 of content (intro and credits excluded).**
+**Example: "The Keeper's Daughter", 4:40 of content, the 23-shot example in [tools/examples/shotlist.csv](../tools/examples/shotlist.csv).** Cards count toward the runtime there, so they are a row here.
 
 | Category | Seconds | % | Notes |
 |---|---|---|---|
-| Seedance 2.5 clips (34 shots), image-to-video, all dialogue | 266 | 88.7 | |
-| Seedance 2.0 fast clips (3 shots) | 15 | 5.0 | Fallbacks where 2.5 failed twice |
-| AI stills with a camera move (SH05, SH30) | 9 | 3.0 | AI images, declared; not video-model output |
-| Real footage (SH04, waves on the harbour wall, no people) | 4 | 1.3 | Filmed by the director (Alex Example) |
-| Title and end cards | 6 | 2.0 | |
-| **Total** | **300** | **100** | |
+| Seedance 2.5 clips (18 shots), image-to-video, all dialogue | 231 | 82.5 | SH17 counted without its 4 s real insert |
+| Seedance 2.0 fast clip (SH06) | 6 | 2.1 | Silent insert, cheaper model chosen to save credits |
+| Hybrid: real night sea restyled by AI (SH12) | 8 | 2.9 | Real footage, AI-restyled; declared |
+| Real footage (SH02 harbour at dawn, 8 s; real sea inside SH17, 4 s; no people) | 12 | 4.3 | Filmed by the director (Alex Example) |
+| Title, disclosure and credits cards (SH01, SH23) | 23 | 8.2 | |
+| **Total** | **280** | **100** | |
 
 The same numbers appear in [../templates/provenance-log.md](../templates/provenance-log.md) and [../templates/ai-disclosure.md](../templates/ai-disclosure.md).
 
 Rules that kept us safe:
 
-- **Keep a margin over any floor.** One draft of ours sat barely above the required floor. Counting hybrid shots or the intro differently would have pushed it under.
-- **Cap real footage before choosing takes.** Freely chosen real clips pushed the model share of another draft well below the floor. Set a cap (from your rules, or your own hard ceiling) and check it every time the cut changes.
+- **Keep a margin over any floor.** A draft can sit barely above a required floor; counting hybrid shots or an intro differently can push it under.
+- **Cap real footage before choosing takes.** Real clips chosen freely can push a required share well below its floor. Set a cap (from your rules, or your own hard ceiling) and check it every time the cut changes.
 - **Run a shot-list checker after every change.** It checks runtime window, shot count, real-footage cap and model share. See [04-video-generation.md](04-video-generation.md) and [06-edit-and-delivery.md](06-edit-and-delivery.md).
 
 ---
@@ -183,9 +183,9 @@ Organise it by medium:
 
 Compress the long form into one dense paragraph: video models with seconds and %, image models, voice, music, script and prompt assistant, edit and upscale tools, non-AI material with seconds and %, real people with consent.
 
-**Example (The Keeper's Daughter, 97 words):**
+**Example (The Keeper's Daughter, 98 words):**
 
-> Video: Seedance 2.5 image-to-video, 266 s (88.7%), all dialogue; Seedance 2.0 fast, 15 s (5.0%), three fallback shots. Stills: GPT Image 2.6, Nano Banana Pro and Seedream v5 Pro for sheets and first frames; two AI stills with a camera move, 9 s (3.0%). Voice: MARA's lines spoken by Seedance from the consenting performer's voice sample; TOMAS is synthetic. Music: Suno, instrumental. Prompts and edit scripts: Claude Code under the director's direction. Edit, titles, upscale: ffmpeg, no AI. Real: 4 s phone footage of waves, no people (1.3%). Cards 6 s (2.0%). One real person, written consent.
+> Video: Seedance 2.5 image-to-video, 231 s (82.5%), all dialogue; Seedance 2.0 fast, 6 s (2.1%), one silent insert; real night sea restyled by AI, 8 s (2.9%). Stills: GPT Image 2.6, Nano Banana Pro and Seedream v5 Pro for sheets and first frames. Voice: MARA's lines spoken by Seedance from the consenting performer's voice sample; TOMAS is synthetic. Music: Suno, instrumental. Prompts and edit scripts: Claude Code under the director's direction. Edit, titles, upscale: ffmpeg, no AI. Real: 12 s phone footage of harbour and sea, no people (4.3%). Cards 23 s (8.2%). One real person, written consent.
 
 Count the words with a script, not by eye. Trim to the live form's limit on submission day.
 
@@ -228,7 +228,7 @@ See [../templates/consent-form.md](../templates/consent-form.md).
 - **Real third parties are not named or shown.** If someone mattered to the story but has not consented, show a non-identifiable figure (from behind, out of focus) and use no photos of them as references. Name roles, not people.
 - **No minors, officials, public figures, readable brands or religious sites** in references or frames. Use synthetic people instead.
 - **Other people's artwork** (a venue show, a screen, a poster) is a private mood note only. Do not put it in the film and do not upload it as a reference. Rewrite the idea in your own words and look.
-- **Invented characters are tagged.** Every character and every beat carries a tag: fact, staged image of a fact, real words, real footage, or invented. Keep the tag through every draft. In the example film TOMAS's failing sight is invented drama; if this were based on a real family, the shot list would say so and the disclosure would name him as an invented character.
+- **Invented characters are tagged.** Every character and every beat carries a tag: `fact`, `staged-fact`, `own-words`, `real` or `invented` (the same names as in the shot list). Keep the tag through every draft. In the example film TOMAS's failing sight is invented drama; if this were based on a real family, the shot list would say so and the disclosure would name him as an invented character.
 - **No invented facts presented as real.** Small dramatised lines are fine. A reconstruction stated as fact is not.
 - **Stand-in locations, props and AI touch-ups of real footage are normal filmmaking.** Disclose them; do not apologise for them.
 - **Never state a "must disclose" rule without its source.** Quote the contest's terms. Do not present a rule as law if it is only the contest's.
@@ -263,8 +263,8 @@ Keep a **rule-risk register** per real clip: readable plates, brand text on clot
 - the review board's queue file and its backups;
 - the provenance table and the AI-share table;
 - prompts with versions, the shot list, the edit timeline and project files;
-- signed consents and the disclosure as submitted;
-- a screenshot of the submission confirmation.
+- signed consents and the disclosure exactly as you sent it;
+- a screenshot of the form's confirmation page.
 
 Back them up off the working machine. Write the end date of the retention period into your project README.
 
@@ -280,12 +280,12 @@ See [../templates/submission-checklist.md](../templates/submission-checklist.md)
 
 | What went wrong | What fixed it |
 |---|---|
-| Our rules digest missed requirements that only the submission form enforced. | Read the submission form's script bundle and tag every fact with its source. |
+| A rules digest built from the pages missed requirements that only the entry form enforced. | Read the submission form's script bundle and tag every fact with its source. |
 | A third-party page showed an old deadline. | Only primary sources count; note conflicts in the re-check report. |
 | A budget estimate for one tool was about 1.7x too high (input seconds counted twice). | Check vendor formulas against the site's own worked examples. |
 | Early frames had a model and date but no job ID. | Log job IDs from the first generation; list untraced items in the provenance table instead of hiding them. |
 | Approved copies were renamed, so names no longer matched the log. | Trace by content hash. |
-| Model share sat barely above the floor in one draft; real clips chosen freely pushed another below it. | Share table by seconds, a real-footage cap, a checker run after every change. |
+| A required share sat barely above its floor in one draft; real clips chosen freely pushed another below it. | Share table by seconds, a real-footage cap, a checker run after every change. |
 | A paper review missed readable plates in a real clip. | Review stills pulled from the real clips; keep a rule-risk register. |
 | Stranger faces in real photos were about to become model input. | Automatic detect-recognise-blur, plus manual rectangles, plus an eye check. |
 | A disclosure card risked going stale as the script added staged moments. | Update the disclosure whenever the script changes; tag every beat. |
@@ -306,7 +306,7 @@ See [../templates/submission-checklist.md](../templates/submission-checklist.md)
 - [ ] Requested and reported model both logged.
 - [ ] Originals never modified; work on copies.
 - [ ] Stranger faces blurred in every reference before upload; checked by eye.
-- [ ] Every character and beat tagged (fact, staged, author's words, real, invented).
+- [ ] Every character and beat tagged (`fact`, `staged-fact`, `own-words`, `real`, `invented`).
 
 **Before submitting**
 - [ ] Rules re-checked; report written with severity per finding.

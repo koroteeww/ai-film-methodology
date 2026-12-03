@@ -17,13 +17,13 @@ Scale 1-10 per criterion, total /80. Same scale every round. SIMULATED SCORES.
 
 | Criterion | Score | vs previous | Why (with timecodes) |
 |---|---|---|---|
-| Storytelling and emotional impact | | | |
-| Creativity and originality | | | |
-| Character development | | | |
+| Story (clarity and emotion) | | | |
+| Originality | | | |
+| Character | | | |
 | Structure | | | |
-| Visual creativity and AI execution | | | |
-| Use of <REQUIRED MODEL> | | | |
-| Relevance to theme | | | |
+| Visual craft | | | |
+| Use of the AI tools | | | |
+| Theme fit | | | |
 | Overall impact | | | |
 | **Total /80** | | | |
 
@@ -96,29 +96,29 @@ Open questions for the author, numbered; each fix names the answer it depends on
 
 | Criterion | Score | vs previous | Why |
 |---|---|---|---|
-| Storytelling and emotional impact | 7 | +1 | The lamp lit by touch (3:58) lands; the harbour act sags (1:40-2:20). |
-| Creativity and originality | 6 | 0 | Familiar premise; the touch-lighting turn is fresh. |
-| Character development | 7 | +1 | Mara's shift from fixing to trusting is visible in SH36. |
-| Structure | 7 | +1 | Four clean acts; low point at 3:52. |
-| Visual creativity and AI execution | 7 | 0 | Lamp-room light is strong; one clip shows a six-fingered hand (SH27). |
-| Use of AI tools | 7 | +1 | Speech shots hold lip-sync; silent listener stays still. |
-| Relevance to theme | 8 | 0 | Connection across distance (the example theme), clearly. |
+| Story (clarity and emotion) | 7 | +1 | The walk back down the gangway (3:11) lands; the ferry act sags (2:33-3:11). |
+| Originality | 6 | 0 | Familiar premise; the cloth changing hands is fresh. |
+| Character | 7 | +1 | Mara's shift from leaving to choosing is visible in SH18. |
+| Structure | 7 | +1 | Three clean acts; low point at 1:47 (SH11). |
+| Visual craft | 7 | 0 | Lamp-room light is strong; one clip shows a six-fingered hand (SH13). |
+| Use of the AI tools | 7 | +1 | Speech shots hold lip-sync; silent listener stays still. |
+| Theme fit | 8 | 0 | Connection across distance (the example theme), clearly. |
 | Overall impact | 7 | +1 | |
 | **Total /80** | **56** | **+5** | |
 
-- Strongest moment: 3:58, Tomas's hand finds the switch without looking.
-- Biggest problem: 1:40-2:20, harbour shots repeat one state (Mara looks at the ferry).
-- Must-fix: (1) give the harbour a visible choice: she tears the ticket stub, then smooths it; (2) redo SH27 hand.
+- Strongest moment: 2:08, Mara takes the cloth and Tomas lets her (SH13).
+- Biggest problem: 2:33-3:11, ferry-deck shots repeat one state (Mara looks back).
+- Must-fix: (1) give the deck a visible choice: her hand lets go of the bag strap, then takes it again; (2) redo the SH13 hand.
 
-**Simulated audience (SIMULATED VIEWERS):** Viewer "Ana", 19, film student, reads English as a second language. Stop moment: 2:05 (third harbour shot). Retell: "She wants to leave but her dad is going blind." Confused by: "Why does she keep the key at the end?" Remembers: "Your ferry's at six." Vote: yes, "the ending with the light got me."
+**Simulated audience (SIMULATED VIEWERS):** Viewer "Ana", 19, film student, reads English as a second language. Stop moment: 2:59 (third ferry-deck shot). Retell: "She wants to leave but her dad is going blind." Confused by: "Why does she get off the ferry so suddenly?" Remembers: "The light doesn't need my eyes." Vote: yes, "the two hands on the cloth got me."
 
-Summary: 3 of 4 viewers confused by the key on the table. Single change that helps most: Mara looks at the key, then at the lamp-room stairs, before she leaves it (SH36, +1 s, no new fact).
+Summary: 3 of 4 viewers confused by why she gets off the ferry. Single change that helps most: on the horn, Mara looks at the lighthouse, then at her hands, before she picks up the bag (SH18, +1 s, no new fact).
 
 **Script doctor note:**
 
 | ID | Shots | Problem | Fix | Seconds | Priority | Question |
 |---|---|---|---|---|---|---|
-| D3 | SH14-SH16 | Three shots, one state | Cut SH16; SH15 becomes the torn-stub beat | -6 s | MUST | none (fiction) |
+| D3 | SH15-SH17 | Three shots, one state | Cut SH15 to 6 s; SH16 becomes the strap beat | -6 s | MUST | none (fiction) |
 
 ---
 

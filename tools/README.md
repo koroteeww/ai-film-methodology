@@ -66,22 +66,23 @@ python tools/review_server.py --root tools/examples --queue review/queue.json --
 ```json
 {
   "title": "The Keeper's Daughter - review board",
-  "budget": {"unit": "credits", "spent": 10, "total": 400},
+  "budget": {"unit": "credits", "spent": 6, "total": 400},
   "candidates": {"mara": [{"path": "refs/mara_face_A.png", "label": "Mara face A"}]},
   "items": [{
     "id": "SH05-frame",
     "round": "round 1 - keyframes",
-    "title": "SH05 keyframe: Mara at the kitchen window",
+    "title": "SH05 keyframe: Mara at the kitchen window, Tomas at the table",
     "kind": "image",
-    "model": "gpt-image-2.6",
+    "model": "nano-banana-pro",
     "settings": {"aspect": "16:9", "takes": 2},
-    "est_cost": 8,
+    "est_cost": 4,
     "state": "human",
     "note": "Why this card exists, what to look at.",
     "cand_group": "mara",
-    "refs": [{"path": "refs/mara_face_A.png", "label": "Mara face A", "role": "face only"}],
-    "prompt": "Medium shot, LIGHTHOUSE KITCHEN at dawn. MARA (28) ...",
-    "results": [{"path": "gens/SH05/SH05__gpt-image-2.6__demo0004.png", "info": "take 1, 4 credits"}],
+    "refs": [{"path": "refs/mara_face_A.png", "label": "Mara face A", "role": "face only"},
+             {"path": "refs/tomas_face_A.png", "label": "Tomas face A", "role": "face only"}],
+    "prompt": "Medium shot, LIGHTHOUSE KITCHEN at dawn. MARA (28) at the window, TOMAS (64) at the table ...",
+    "results": [{"path": "gens/SH05/F-SH05__nano-banana-pro__demo0011.png", "info": "take 1, 2 credits"}],
     "previous": [],
     "decision": "",
     "edits": "",
@@ -117,9 +118,9 @@ actually said next to the expected line, and gives a one-look picture of the mot
 a clip: a human or the agent compares the report with the shot card.
 
 ```bash
-python tools/check_clip.py clips/SH05/SH05-take1__seedance-2.5__demo0005.mp4 --expected "The ferry leaves at six."
-python tools/check_clip.py clips/SH05/SH05-take1__seedance-2.5__demo0005.mp4 --no-transcribe          # fast: sheet + facts only
-python tools/check_clip.py clips/SH05/SH05-take1__seedance-2.5__demo0005.mp4 --offline --model large-v3 --vad-threshold 0.2
+python tools/check_clip.py clips/SH05/SH05-take1__seedance-2.5__demo0012.mp4 --expected "The ferry leaves at six."
+python tools/check_clip.py clips/SH05/SH05-take1__seedance-2.5__demo0012.mp4 --no-transcribe          # fast: sheet + facts only
+python tools/check_clip.py clips/SH05/SH05-take1__seedance-2.5__demo0012.mp4 --offline --model large-v3 --vad-threshold 0.2
 ```
 
 Writes `<clip>.sheet.jpg` (one tile per second, labelled `0-1s`, `1-2s`, ...) and `<clip>.check.json`
@@ -139,7 +140,7 @@ Notes:
 
 ## provenance.py: who made every approved file
 
-The contest we entered required keeping prompts and generation history and an AI disclosure (read your own
+AI film contests often require keeping prompts and generation history and an AI disclosure (read your own
 contest's terms; they differ). Rebuilding that at the end is painful; logging from day one and running this
 script makes it a table.
 
@@ -150,7 +151,7 @@ for humans; it still keeps the model visible in every folder listing.
 
 ```json
 {"file": "gens/SH03/SH03__gpt-image-2.6__demo0001.png", "model": "gpt-image-2.6", "job_id": "demo0001",
- "time": "2026-05-06 10:12", "cost": 4, "prompt": "Medium shot, LIGHTHOUSE KITCHEN at dawn ...",
+ "time": "2026-05-06 10:12", "cost": 2, "prompt": "Medium shot, LIGHTHOUSE KITCHEN at dawn ...",
  "refs": ["refs/mara_face_A.png"], "note": ""}
 ```
 
@@ -212,7 +213,7 @@ is about 7 credits per generated second (Seedance 2.5, 720p, late 2026; see
 
 With `--cards`, every shot heading in the script must exist in the CSV with the same duration, and vice versa.
 The default pattern reads the first `<N> s` after the shot ID, so it accepts the shot-card heading
-`### SH03 · Mara sees it · 11.0-20.5 · edit 9.5 s · gen 10 s · AI · invented` (the edit length comes first) and the
+`### SH07 · Mara sees it · 60.0-68.0 · edit 8 s · gen 10 s · AI · invented` (the edit length comes first) and the
 short form `### SH05 | LIGHTHOUSE KITCHEN | 15 s`. `--write [OUT]` fills `start`/`end` as plain seconds (`65.0`),
 the same form the template uses; the per-shot table on screen shows `m:ss.s`.
 
@@ -234,7 +235,7 @@ python tools/contact_sheets.py shoot/day1 sheets/day1 --cols 4 --per-sheet 12 --
 
 Photos become tiles labelled with their file names; each video becomes several tiles labelled `name @time/duration`.
 Use the labels when you ask a human about images: "which of A, B, C" with the picture in front of them,
-never "frame #881".
+never "frame #12".
 
 ---
 

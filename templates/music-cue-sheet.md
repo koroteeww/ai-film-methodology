@@ -76,8 +76,8 @@ cue,track,from_shot,to_shot,offset_in_track_s,gain_db,start_shift_s,note
 
 ```markdown
 ## T0 master theme: "lamp theme"
-Style: chamber film score, 72 BPM gentle, tender and restrained, solo cello, felt piano, low strings,
-simple memorable 4-bar melody, D minor, clean mix
+Style: chamber film score, 84 BPM gentle, tender and restrained, solo cello, felt piano, low strings,
+simple memorable 4-bar melody, A minor, clean mix
 [Intro: solo felt piano]
 [Verse: melody on solo cello]
 [Build]
@@ -89,21 +89,22 @@ Takes until hummable: 8
 ## Covers
 | Cover | Style string | Tags | Length |
 |---|---|---|---|
-| T1 harbour | sparse ambient piano, 72 BPM gentle, uncertain, felt piano and soft pads, D minor, instrumental | [Intro: piano] [Verse] [Outro] [End] | 90 s |
-| T2 lamp room | dark chamber strings, 72 BPM slow, tense, low strings and cello, D minor, instrumental | [Intro: low strings] [Build] [Breakdown] [End] | 120 s |
-| T3 ferry | warm orchestral, 72 BPM flowing, hopeful, cello lead, strings, piano, D major, instrumental | [Intro: cello] [Chorus: full theme] [Outro] [End] | 90 s |
+| T1 departure | sparse ambient piano, 84 BPM gentle, uncertain, felt piano and soft pads, A minor, instrumental | [Intro: piano] [Verse] [Outro] [End] | 90 s |
+| T2 lamp room | dark chamber strings, 84 BPM slow, tense, low strings and cello, A minor, instrumental | [Intro: low strings] [Build] [Breakdown] [End] | 120 s |
+| T3 homecoming | warm orchestral, 84 BPM flowing, hopeful, cello lead, strings, piano, A major, instrumental | [Intro: cello] [Chorus: full theme] [Outro] [End] | 90 s |
 ```
 
-**Cue sheet:**
+**Cue sheet** (timings from the 23-shot example in [tools/examples/shotlist.csv](../tools/examples/shotlist.csv)):
 
 | Cue | In-out | Length | Spoken s | Picture and mood | Track | Fit |
 |---|---|---|---|---|---|---|
-| M1 | 0:03-1:15 | 72 s | 6 | Kitchen at dawn, routine with a crack | T0 @ 0-72 s | good |
-| M2 | 1:15-2:30 | 75 s | 0 | Harbour, ferry arrives, hesitation | T1 @ 10-85 s | good |
-| M3 | 2:30-3:52 | 82 s | 14 | Lamp room, truth comes out | T2 @ 0-82 s | weak at 3:20 (too busy under the line) |
-| (silence) | 3:52-3:54 | 2 s | | The lamp fails; silence is the event | none | |
-| M4 | 3:54-4:00 | 6 s | 0 | Mara climbs the stairs | T2 @ 95-101 s | good |
-| M5 | 4:00-5:00 | 60 s | 4 | Ferry deck, beam turns behind her | T3 @ 0-60 s, final chord on the end card cut | good |
+| M1 | 0:05-1:08 | 63 s | 3 | Harbour and kitchen at dawn, routine with a crack (SH02-SH07) | T0 @ 0-63 s | good |
+| M2 | 1:08-2:00 | 52 s | 7 | Lamp room, truth comes out (SH08-SH11) | T2 @ 0-52 s | weak at 1:45 (too busy under the line) |
+| (silence) | 2:00-2:08 | 8 s | | The beam sweeps the sea (SH12); silence is the event | none | |
+| M3 | 2:08-2:33 | 25 s | 0 | Mara takes the cloth; he lets her (SH13-SH14) | T2 @ 60-85 s | good |
+| M4 | 2:33-3:11 | 38 s | 0 | Ferry deck, boarding, looking back (SH15-SH17) | T1 @ 10-48 s | good |
+| (silence) | 3:11-3:26 | 15 s | | The horn; she walks down the gangway (SH18) | none | |
+| M5 | 3:26-4:40 | 74 s | 2 | Harbour, the walk up to the light, two hands on one cloth, end card (SH19-SH23) | T3 @ 0-74 s, final chord on the end card | good |
 
 **Vocal check:**
 
@@ -117,9 +118,9 @@ Takes until hummable: 8
 
 ```csv
 cue,track,from_shot,to_shot,offset_in_track_s,gain_db,start_shift_s,note
-M1,T0_lamp_theme_t6.mp3,SH02,SH10,0,-3,0,duck under SH03 and SH06 lines
-M3,T2_lamp_room_t3.mp3,SH21,SH30,0,-4,0,fade out 1.5 s before SH31
-M5,T3_ferry_t4.mp3,SH37,END,0,-2,-1.0,start 1 s early so the final chord lands on the end card
+M1,T0_lamp_theme_t6.mp3,SH02,SH08,0,-3,0,duck under the SH05 line
+M2,T2_lamp_room_t3.mp3,SH08,SH12,0,-4,0,fade out 1.5 s before SH12
+M5,T3_homecoming_t4.mp3,SH19,END,0,-2,-1.0,start 1 s early so the final chord lands on the end card
 ```
 
 ---

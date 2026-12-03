@@ -11,7 +11,7 @@ Related: [01 Story development](../docs/01-story-development.md) · [simulated-r
 ```markdown
 # Treatment <X>: <WORKING TITLE>
 Writer: <HUMAN / AGENT ROLE>. Built from: <MATERIALS DIGEST VERSION>.
-Tags: fact · staged image of a fact · own words · invented (labelled)
+Tags (same names as in the shot list): `fact` · `staged-fact` · `own-words` · `real` · `invented` (labelled)
 
 ## 1. Core
 - Logline (<= 40 words): <...>
@@ -69,35 +69,35 @@ Put this at the top of the final scenario. A fresh agent reads it before writing
 
 ---
 
-## Filled example: "The Keeper's Daughter", treatment B (abridged)
+## Filled example: "The Keeper's Daughter", treatment C, the hybrid (abridged)
 
 ```markdown
-# Treatment B: The Keeper's Daughter
-Writer: treatment subagent 2. Built from: materials digest v1.
+# Treatment C: The Keeper's Daughter (hybrid)
+Writer: treatment subagent 3. Built from: materials digest v1.
 
 ## 1. Core
-- Logline: A daughter with a ferry ticket to a mainland job discovers her father, the lighthouse keeper, is losing his sight, and must decide whether leaving is betrayal or trust.
+- Logline: A daughter packed for a mainland job discovers her father, the lighthouse keeper, is losing his sight, and must decide at the ferry horn whether leaving is freedom or flight.
 - Dramatic question: Will Mara get on the ferry?
-- Want vs need: take the job / trust him to cope.
+- Want vs need: take the job / let him need her, and choose it herself.
 - What she risks: her father's safety, or her own life plan.
-- Moral turn: 3:58, she finds him lighting the lamp by touch.
-- Object-witness: brass key. Belt = his pride; her hand = his burden; table = her trust.
+- Moral turn: 3:11, at the horn she walks back down the gangway (SH18).
+- Object-witness: the lens cloth. His hand = his pride; her hand = the truth; both hands = the choice.
 
-## 2. Beat outline (content 5:00)
+## 2. Beat outline (content 4:40; shots as in tools/examples/shotlist.csv)
 | # | Time | What we see | Line | Src | Tag |
 |---|---|---|---|---|---|
-| 1 | 0:00 | Title card over black | - | card | invented |
-| 2 | 0:03 | Tomas pours tea, misses the cup | - | AI | invented |
-| 3 | 0:11 | Mara in the doorway; Tomas listens, back straight | MARA: "You missed the cup again." | AI | invented |
-| 4 | 0:20 | Waves on the harbour wall | - | REAL | real |
+| 1 | 0:00 | Title card over black, sea sound (SH01) | - | card | invented |
+| 2 | 0:05 | Harbour at dawn, ferry moored (SH02) | - | REAL | real |
+| 3 | 0:13 | Mara packs a bag, stops at the window (SH03) | - | AI | invented |
+| 4 | 0:39 | Mara at the window; Tomas does not turn (SH05) | MARA: "The ferry leaves at six." | AI | invented |
 | ... | | | | | |
 
-- Real-footage ledger: 4 s = 1.3% (cap 15%, an example value; set it from your rules)
-- Line ledger: 10 lines, 74 words (all generated speech; Mara's voice from the performer's consented sample)
-- First to cut: the harbour gulls (SH12), the second ferry wide (SH16)
+- Real-footage ledger: 12 s = 4.3% (cap 15%, an example value; set it from your rules)
+- Line ledger: 5 lines, 23 words (all generated speech; Mara's voice from the performer's consented sample)
+- First to cut: the boarding wide (SH15), the walk up the hill (SH21)
 
 ## 5. Honest weaknesses
-- The harbour act has no spoken line; it may sag around 2:00.
+- The ferry act has no spoken line until the harbour; it may sag around 2:45.
 - The lamp lit by touch needs a clear shot of his hand finding the switch, which video models may smear.
 ```
 

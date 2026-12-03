@@ -82,7 +82,7 @@ at 720p with Seedance 2.5. Product authority: the director (Alex Example).
 | 2 | Director reviews cards | human | 0 | 20 min | every card has a decision |
 | 3 | Generate approved cards one at a time | human clicks, agent logs | ~70 credits per 10 s clip, ~800 total | 2-4 min per clip | each result on its card, logged |
 | 4 | Clip check per take (check_clip.py + by-hand list) | agent | 0 | 2 min per clip | notes on each card |
-| 5 | Verdicts; revise rejected takes once | human, then agent | ~25% of step 3 | | every card kept or dropped |
+| 5 | Verdicts; retakes as new cards, one change each, at most two per shot, then the fallback | human, then agent | 25% reserve on top of step 3 | | every card kept or dropped |
 
 ## Risks
 | Risk | Fallback |
@@ -91,7 +91,7 @@ at 720p with Seedance 2.5. Product authority: the director (Alex Example).
 | Platform refuses a real-face frame | more stylised anchor; else still with push-in |
 
 ## Open decisions for the human
-1. SH21 on Seedance 2.0 fast to save credits (silent shot). [yes]
+1. SH06 on Seedance 2.0 fast to save credits (silent insert). [yes]
 
 ## Not in this plan
 - Music, subtitles and the rough cut (after this round).

@@ -30,7 +30,7 @@ I, <FULL NAME>, born <DATE OF BIRTH>, agree that:
    by its organisers for <JUDGING / SCREENING / PROMOTION / ARCHIVE AS STATED IN THEIR TERMS>,
    and distributed by <DIRECTOR> after the contest for <SCOPE: FESTIVALS / ONLINE / NON-COMMERCIAL>.
 
-5. I will not be depicted in a way that <LIMITS, e.g. "suggests real events about my life">.
+5. I will not be depicted in a way that <LIMITS, e.g. "suggests real events about me">.
    I may ask for a credit as <CREDIT NAME> or to stay uncredited.
 
 I am over 18, I have read the script pages that include me, and I give this consent freely.
@@ -69,7 +69,7 @@ furnishings. Only you in the room. Phone 20-30 cm away, slightly to the side of 
 2 seconds of silence at the start of each file. 10-15 s per take, 2-3 takes per line.
 What: 3-4 short neutral sentences in four registers: calm, warm, joyful, quiet. Plus the film's
 lines, one file per line, with the delivery note.
-Where: one folder per person: voice/<PERSON>/
+Where: one folder per person: refs/voice/<PERSON>/ (the project layout in AGENTS.md)
 
 | # | Shot | Delivery | Line |
 ```
@@ -115,7 +115,8 @@ I, Jo Sample, born <date of birth>, agree that:
 
 | # | Shot | Delivery | Line |
 |---|---|---|---|
-| 1 | SH03 | quiet, flat | You missed the cup again. |
+| 1 | SH05 | quiet, flat | The ferry leaves at six. |
+| 1b | SH10 | low, steady | How long have you been doing it blind? |
 | 2 | sample | calm | Neutral sentence, 10-15 s, about the weather on the island. |
 
 ---
@@ -124,7 +125,7 @@ I, Jo Sample, born <date of birth>, agree that:
 
 1. **Consent covers references, not just appearances.** A person whose photo or voice only conditioned an AI tool still needs to consent. Blur or crop every other face in reference photos before upload; we used automatic face detection and recognition, with manual blur as a fallback.
 2. **Name the tools and the lines.** A form listing the actual tools and the actual lines left no doubt later. New lines went back to the person for approval.
-3. **Let the person choose the face references.** Our first face anchor, built from photos the agent picked, made the person look older and was rejected; every frame built on it had to be re-faced. Their own chosen photos fixed it.
+3. **Let the person choose the face references.** Our first face anchor, built from photos the agent picked, did not look like the person and was rejected; every frame built on it had to be re-faced. Their own chosen photos fixed it.
 4. **A consented voice sample made speech possible.** With a signed voice consent and a clean sample, the video model spoke the lines in that voice. A clean phone recording beat a compressed messenger voice note.
 5. **Leave out minors, officials and public figures.** Also keep readable brands and religious symbols out of references. Real third parties are not named or shown.
 6. **Get it signed before you film or generate.** Consent forms first, then real-footage shoots and reference uploads. A late refusal costs every shot built on that face.

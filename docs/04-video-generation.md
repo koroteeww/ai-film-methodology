@@ -25,7 +25,7 @@ Prices below are platform credits per second of output, as quoted on the platfor
 
 **Budget numbers from the real run.**
 - 45 clip prompts, 275 s to generate, priced up front at about 1,925 credits.
-- The balance left room to redo about 80 s, roughly one clip in 3.5 redone once. That turned out about right.
+- On top of that we kept a reserve for redos: room for about 80 s, roughly one clip in four redone once. That turned out about right; plan a **25% reserve** on top of the priced plan (the same figure `tools/shotlist_check.py` prints).
 - One late round of four fixes after the human's full watch cost about 166 credits.
 - One harmless shot was refused twice by the platform's safety filter (refunded). We used the still frame with a slow push instead.
 - Record the credit balance before and after every clip.
@@ -61,7 +61,7 @@ The vendor publishes two things we used: the official prompt guide ([Seedance 2.
 
 - Fix the "story contract" first: who, how many, where, what happens, how it ends. Optimizing a prompt must not change it.
 - Give each reference file one job, and say so.
-- Say "Use @Image1 as the first frame." as its own sentence, and also set the first-frame slot in the interface. Then say what that frame fixes.
+- Put "Use @Image1 as the first frame." in a sentence of its own, and also fill the first-frame slot in the interface. Then list what that frame locks in place.
 - Write the event as start, main event, **end state**.
 - Mark sound by type: effects in angle brackets, speech in curly braces.
 - Duration, aspect ratio and resolution are settings, not prompt text.
@@ -77,9 +77,9 @@ One sentence: who, where, what happens.
 
 【Reference Asset Roles】
 Use @Image1 as the first frame.
-This first frame defines <people and positions>, <set>, <light>, <camera position>.
+It fixes <people and positions>, <set>, <light>, <camera position>.
 <Name> is the <description of the person in @Image1, by clothing or position>.
-Use @Image2 for <Name>'s face and hair only, without changing the composition of @Image1.
+Use @Image2 for <Name>'s face and hair only; the layout of @Image1 stays as it is.
 @Audio1 is a sample of <Name>'s real voice: use it only for the sound of the voice.
 <Name> says only the dialogue below, never the words of @Audio1.
 
@@ -99,29 +99,29 @@ Keep <faces, clothes, set> exactly as in @Image1. Only <N> people on screen.
 No text, letters, logos or flags anywhere. <shot-specific bans>
 ```
 
-### A filled example (example film, SH15, LAMP ROOM, 8 s)
+### A filled example (example film, SH13, LAMP ROOM, 15 s)
 
 ```
 【Generation Goal】
-In the lamp room at night, Tomas fails to find the lens cloth by touch, and Mara quietly
-puts it into his hand.
+In the lamp room at night, Tomas cleans the great lens by touch and misses a smudge;
+Mara takes the cloth from his hand and cleans it herself.
 
 【Reference Asset Roles】
 Use @Image1 as the first frame.
-This first frame defines Tomas at the brass lamp, Mara in the doorway, the night lamp room
-and the camera at chest height.
+It fixes Tomas at the brass lamp, Mara one step behind him, the night lamp room and the
+camera at chest height.
 Tomas is the older man in the dark-blue knitted sweater; Mara is the young woman in the
 navy wool coat.
-Use @Image2 for Tomas's face and hair only and @Image3 for Mara's face and hair only,
-without changing the composition of @Image1.
+Use @Image2 for Tomas's face and hair only and @Image3 for Mara's face and hair only;
+the layout of @Image1 stays as it is.
 
 【Event Script】
-0-3 seconds: Tomas runs his right hand along the shelf beside the lamp, searching; his
-fingers pass the folded cloth without stopping.
-3-6 seconds: Mara steps from the doorway to his side, picks up the cloth and presses it
-into his right hand.
-6-8 seconds: Tomas's hand closes on the cloth; he lowers his head slightly. At the end
-Tomas holds the cloth against the lamp glass and Mara stands beside him, both silent.
+0-4 seconds: Tomas wipes the lens in slow circles with the cloth; his hand passes a
+smudge at the edge without stopping.
+4-8 seconds: Mara steps to his side and lays her hand on the cloth.
+8-12 seconds: Tomas stops; his fingers open, and Mara takes the cloth.
+12-15 seconds: Mara wipes away the smudge; Tomas lowers his head slightly. At the end
+Mara holds the cloth against the lens and Tomas stands beside her, both silent.
 
 【Camera】
 Slow straight push from a medium two-shot to a close two-shot, keeping both faces in frame.
@@ -135,7 +135,7 @@ Keep both faces, the clothes and the lamp room exactly as in @Image1. Only two p
 screen. Both keep their mouths closed. No text, letters, logos or flags anywhere.
 ```
 
-About 140 words of prompt body. For a simple shot, 70-140 words was enough; add words only to remove ambiguity, and put the essential event first.
+About 150 words of prompt body. For a simple shot, 70-140 words was enough; add words only to remove ambiguity, and put the essential event first.
 
 ---
 
@@ -161,7 +161,7 @@ These rules came from our own tests, the vendor guide and a deep-research pass w
 
 **Camera:** exactly one move per shot, written as move + subject + from + to. "Static, then a slow push" counts as one move.
 
-**Multi-shot in one generation** only for a short continuous action in one place. Changes of time, emotional turns and changes of scene are separate clips. For a match cut, generate two clips with matched hand position, prop scale and direction, and cut in the editor.
+**Multi-shot in one generation** only for a short continuous action in one place. Changes of time, emotional turns and changes of scene are separate clips. For a match cut, generate two clips and keep the hand position, prop size and direction the same in both; cut in the editor.
 
 **Old still photographs:** minimal animation only (a breath, one blink, a slight glance). No head turns: the photo has no information about the side of the face. 6-8 s.
 
@@ -188,7 +188,7 @@ The video model spoke all on-screen English lines. The rules:
 
 - **`Use English.` as its own sentence**, then speaker + delivery + the exact line in braces:
   ```
-  3-7 seconds: Use English. Mara speaks quietly, steady: {I booked the morning ferry.}
+  3-7 seconds: Use English. Mara speaks quietly, steady: {The ferry leaves at six.}
   Tomas keeps his mouth closed and listens.
   ```
   A lowercase "finally, use English" inside another sentence does not count; our static check flagged it.
@@ -196,7 +196,7 @@ The video model spoke all on-screen English lines. The rules:
 - **Silent characters:** put "mouth closed, not speaking" near the start of the prompt ("laughing, not speaking" for a laugh). If you must cut words to meet a length limit, cut the light and environment lines, never these.
 - **One speaker per generation** where possible. For an exchange, generate the speaker and the listener as separate clips.
 - **Pace:** about 1.5-2 words per second. A 6-word line takes 3-4 s inside an 8-10 s clip.
-- **Exact text:** add "Speak exactly this line once. No other speaker." The line in braces must match the script word for word (section 6).
+- **Exact text:** add "Speak exactly this line once. No other speaker." The line in braces must match the script word for word (section 7).
 - **No voice-over over closed mouths.** If speech generation fails, lip-sync the recorded line onto the silent take, or drop the line. A voice laid over a face that is not speaking reads as a mistake.
 - **No subtitles and no music in the clip.** Both are added in the edit, where they can change. Subtitles are drawn by the model if the reference shows text, so keep references clean.
 
@@ -220,7 +220,7 @@ Keep a second version of every prompt for a cheaper model that ignores timestamp
 - On the fast tier, drop the face and voice references (it accepts only the first frame). Still upload the first frame in its slot.
 - On 2.0, give face and outfit as separate images; no multi-view collages.
 
-Example: `First, Tomas runs his hand along the shelf, searching. Then Mara steps to his side and presses the cloth into his hand. Finally, his hand closes on it and he lowers his head.`
+Example: `First, Tomas wipes the lens in slow circles and misses a smudge. Then Mara steps to his side and takes the cloth from his hand. Finally, she wipes the smudge away and he lowers his head.`
 
 ---
 
@@ -280,7 +280,7 @@ Our list had ten rules; nine survive in our notes and are below. Add your own pr
 
 **Whisper notes.**
 - The default voice-activity threshold (0.5) dropped a quiet off-screen line. A lower threshold (0.2) caught it.
-- Transcription was slow on our CPU. Later in the run the human preferred to listen himself, so the script got a switch to skip Whisper and make only the sheet.
+- Transcription was slow on our CPU. Later in the run the human preferred to listen to the clips directly, so the script got a `--no-transcribe` switch that skips Whisper and makes only the sheet.
 
 **The sheets had a second use:** the music was written after the clips, from these one-frame-per-second sheets and the cut lengths ([05-music-and-sound.md](05-music-and-sound.md)).
 
@@ -294,9 +294,10 @@ Our list had ten rules; nine survive in our notes and are below. Add your own pr
 
 ### The retake rule
 
-1. **Change one thing per take.** Once the face and references work, freeze them while you fix motion, then camera, then speech.
+1. **One change per retake.** Once the face and references work, freeze them while you fix motion, then camera, then speech.
 2. **Change only the failing part.** Rewrite one Event Script line and state "everything else as in the approved prompt".
-3. **Stop after two failed takes** and use the shot's pre-written fallback (often the still frame with a slow push, or a few seconds of a similar kept clip).
+3. **At most two retakes** (three takes in all). If the third take fails too, use the shot's pre-written fallback (often the still frame with a slow push, or a few seconds of a similar kept clip). Do not ask for a fourth take.
+4. **Every retake is a new card.** The changed prompt and its cost go on the board, and the human approves it before it runs; the third take never runs on an earlier approval.
 
 ### Common failures and the one change that fixed each
 
@@ -341,7 +342,7 @@ The human watched the whole rough cut once, then listed all redos together. The 
 ## Checklist
 
 - [ ] Pilots run with written pass criteria and fallbacks (platform, real-face moderation, speech, draft vs final).
-- [ ] Whole-plan cost priced per model; reserve for redoing about one clip in three or four; balance logged before and after every clip.
+- [ ] Whole-plan cost priced per model; a 25% reserve on top for redos; balance logged before and after every clip.
 - [ ] Every prompt has: Generation Goal, Reference Asset Roles with `Use @Image1 as the first frame.`, Event Script in whole seconds ending in an end state, one Camera move, Sound, Maintain Consistency with the ban line.
 - [ ] Only changes from the first frame are described; 70-140 words for a simple shot.
 - [ ] Duration, aspect ratio and resolution set as generation settings, not written in the prompt; `gen_s` slightly longer than `dur_s`.
@@ -350,5 +351,5 @@ The human watched the whole rough cut once, then listed all redos together. The 
 - [ ] A 2.0 "First / Then / Finally" version exists for every prompt.
 - [ ] Static prompt check passed (mechanical pass + the rule list) before cards go on the board.
 - [ ] Each clip: human approved the card; one-frame-per-second sheet, transcript vs script line, duration/resolution/fps checked; human verdict recorded.
-- [ ] Retakes: one change per take, only the failing part, stop after two and use the fallback.
+- [ ] Retakes: one change per retake, only the failing part, each retake a new approved card; at most two retakes (three takes), then the fallback.
 - [ ] Every result downloaded at once and logged; originals never re-encoded.

@@ -80,10 +80,10 @@ The Lyrics field holds only structure tags:
 
    | Section | Style (same BPM and key) |
    |---|---|
-   | LIGHTHOUSE KITCHEN mornings | `solo piano, music box, warm, intimate, 84 BPM, A minor, instrumental` |
-   | HARBOUR, the ferry timetable | `low strings pulse, sparse piano, uneasy, 84 BPM, A minor, instrumental` |
-   | LAMP ROOM, the decision | `string quartet, slow swell, hopeful, 84 BPM, A major, instrumental` |
-   | FERRY DECK finale | `full strings, piano, warm and open, 84 BPM, A major, instrumental` |
+   | LIGHTHOUSE KITCHEN at dawn | `solo piano, music box, warm, intimate, 84 BPM, A minor, instrumental` |
+   | LAMP ROOM, the truth | `string quartet, slow swell, tense, 84 BPM, A minor, instrumental` |
+   | FERRY DECK, the departure | `low strings pulse, sparse piano, uneasy, 84 BPM, A minor, instrumental` |
+   | HARBOUR and LAMP ROOM finale | `full strings, piano, warm and open, 84 BPM, A major, instrumental` |
 
 3. **Treat the theme as a character.** At a turn, change only one musical dimension (instrument, mode or density), not all of them.
 4. **Two themes at most.** We moved from "one theme" to "two short themes in the same key and tempo". Same key and tempo mean a finale can combine them. Many unrelated tracks sound like a playlist.
@@ -122,17 +122,16 @@ Do not upload released songs, or music-like audio, as references to a video gene
 
 ## 3. The cue sheet, anchored to shots
 
-Build the cue sheet from the **locked** picture. Look at 1-frame-per-second contact sheets of each clip (produced by the clip check in [06](06-edit-and-delivery.md)) to see pace and action, and at the timeline for lengths.
+Build the cue sheet from the **locked** picture. Look at 1-frame-per-second contact sheets of each clip (produced by the clip check in [04, section 8](04-video-generation.md#8-one-clip-at-a-time-with-automatic-checks) and `tools/check_clip.py`) to see pace and action, and at the timeline for lengths.
 
 ### Planning table (for the human)
 | Cue | In-out | Length | Spoken s | Picture and mood | Track (offset range) | Fit |
 |---|---|---|---|---|---|---|
-| M1 | 0:06-0:52 | 46 s | 6 s | LIGHTHOUSE KITCHEN mornings, TOMAS misses the cup | Theme A piano (0-46 s) | good |
-| - | 0:52-1:04 | 12 s | 9 s | MARA reads the job offer: silence | none | keep silent |
-| M2 | 1:04-1:40 | 36 s | 14 s | HARBOUR, ferry timetable, the argument | Theme A low strings (12-48 s) | good |
-| M3 | 1:40-2:30 | 50 s | 18 s | LAMP ROOM, TOMAS cleans the lens by touch | Theme B quartet | check for loop |
+| M1 | 0:05-1:08 | 63 s | 3 s | LIGHTHOUSE KITCHEN at dawn, TOMAS misses the cup (SH02-SH07) | Theme A piano (0-63 s) | good |
+| M2 | 1:08-2:00 | 52 s | 7 s | LAMP ROOM, TOMAS cleans the lens by touch (SH08-SH11) | Theme B quartet (0-52 s) | check for loop |
+| - | 2:00-2:08 | 8 s | 0 s | The beam sweeps the dark sea (SH12): silence | none | keep silent |
 | ... | | | | | | |
-| M6 | 4:20-5:05 | 45 s | 4 s | FERRY DECK, the light turns, end card | Finale (final chord at 38 s) | must end on the end card |
+| M5 | 3:26-4:40 | 74 s | 2 s | HARBOUR, the walk up to the light, two hands on one cloth, end card (SH19-SH23) | Finale (final chord at 72 s) | must end on the end card |
 
 Deliberate silences are rows too. Generate new music only for cues where the temp track fails.
 
@@ -141,10 +140,10 @@ The builder needs cues anchored to shot IDs, so that a shot that changes length 
 
 | Field | Example | Meaning |
 |---|---|---|
-| cue | M3 | cue ID |
+| cue | M2 | cue ID |
 | track | themeB_quartet | key into a track list |
-| from shot | SH18 | cue starts where this shot starts |
-| to shot | SH27 | cue ends where this shot starts (`END` = end of film) |
+| from shot | SH08 | cue starts where this shot starts |
+| to shot | SH12 | cue ends where this shot starts (`END` = end of film) |
 | offset s | 0.0 | where to start inside the track |
 | gain dB | -3 | per-cue level before ducking |
 | note | "lens by touch" | human-readable |
@@ -174,7 +173,7 @@ Silence is a tool, not a gap.
 
 - **Before each music entry**, leave 0.5-1 s of near-silence.
 - **Before the low point**, use 1-3 s of silence as an event.
-- **Hold silence over hard news.** Our film planned long silences (9-13 s) over the hardest dialogue. Music there would have told the viewer how to feel.
+- **Hold silence over the hardest moment.** A long silence (9-13 s) over a hard line or a hard look can carry more than music, which would tell the viewer how to feel.
 - **Give every shot a physical sound anchor**: the kettle in LIGHTHOUSE KITCHEN, rope creak at the HARBOUR, the lamp motor hum in the LAMP ROOM, the ferry engine on the FERRY DECK. Then the score is not a wall.
 
 In the video prompt, name the ambience you want ("kettle starting to boil, wind against the window") and ask for no background music. See [video-prompts.md](../templates/video-prompts.md).
@@ -188,7 +187,7 @@ The on-screen lines were spoken by the video model itself (Seedance 2.5), in the
 
 Prompt rules that worked (details in [04](04-video-generation.md)):
 - One speaker per generation. Multi-speaker lip-sync was unreliable, especially on the older model.
-- Line format: `MARA's line (quiet, firm), spoken in clear English: {I'll take the morning ferry.} Speak exactly this line once. No other speaker. After the line, hold the silent reaction.`
+- Line format: `MARA's line (quiet, firm), spoken in clear English: {The ferry leaves at six.} Speak exactly this line once. No other speaker. After the line, hold the silent reaction.`
 - Listeners: "listens silently, mouth closed". Otherwise several faces lip-sync the same line.
 - Phone voices: "off-screen, phone speaker".
 - The voice sample is used "only for the sound of the voice; the character says only the written line, never the words of the sample".

@@ -37,8 +37,8 @@ Example, "The Keeper's Daughter":
 | Treatment | Spine | Honest weakness (own) |
 |---|---|---|
 | A | Duty: the light comes first | Tomas has the arc; Mara mostly reacts |
-| B | Couple: the partner on the mainland | The father becomes background; little for AI to do |
-| C | Hybrid: the logbook as object-witness, the partner as one call | Load: three time layers in five minutes |
+| B | Career: the job on the mainland | The father becomes background; little for AI to do |
+| C | Hybrid: the lens cloth as object-witness, the job offer as one call | Load: three time layers in five minutes |
 
 ### Ranking and costed steals
 
@@ -54,7 +54,7 @@ Real numbers (simulated jury, /80): the three treatments scored **50, 51 and 55*
 
 A subagent plays an expert jury using **the contest's own criteria** as the rubric.
 
-- **Fixed scale:** we used 8 criteria, 1-10 each, total /80. The criteria were our contest's published ones, phrased as: storytelling and emotional impact, creativity and originality, character development, structure, visual creativity and AI execution, use of AI tools, relevance to the theme, overall impact. Use your contest's list.
+- **Fixed scale:** we used 8 criteria of our own, 1-10 each, total /80, built from the themes on the contest's judging page: story, originality, character, structure, visual craft, use of the tools, theme fit, plus overall impact. Build yours from your contest's list.
 - **Same scale every round,** and a "vs previous" column, so changes are meaningful.
 - **Read cold first,** then check against the materials digest and the rules.
 - **One strongest moment and one biggest problem,** each with timecodes. This forces a priority instead of a list of complaints.
@@ -68,7 +68,7 @@ Example jury row for "The Keeper's Daughter", round 1:
 
 | Criterion | Score | vs previous | Why (timecodes) |
 |---|---|---|---|
-| Structure | 6 | = | The logbook is planted at 0:20 but plays no part in the turn at 3:40; the turn is caused by a phone call instead |
+| Structure | 6 | = | The bag is planted at 0:13 (SH03) but plays no part in the turn at 3:11 (SH18); the horn alone causes the turn |
 
 ## 3. The simulated audience panel
 
@@ -114,7 +114,7 @@ Example doctor note:
 
 | Shots | Problem | Fix | Seconds | Priority | Author question |
 |---|---|---|---|---|---|
-| SH05, SH21 | Tomas's "I don't need help" is never said, so his later "Read it to me" breaks nothing | SH05 adds TOMAS: "I've done it alone for thirty years." | +2 | MUST | Did he say something like this? Fallback: he waves her hand off the logbook, no line |
+| SH04, SH14 | Tomas's pride in doing it alone is never said, so his letting go in SH14 breaks nothing | SH04 adds TOMAS: "I've done it alone for thirty years." | +2 | MUST | Did he say something like this? Fallback: he waves her hand away from the cups, no line |
 
 ## 5. The rounds that were run
 
@@ -131,15 +131,15 @@ All scores are simulated. The 59 belongs to the version the author then rejected
 
 ### How the scores moved, and why
 
-- **Treatment winner to v1 (+1):** theme fit rose by 2 because the turn became a choice toward the other person instead of a gesture to outsiders (in example-film terms: Tomas pushing the logbook to Mara instead of telling the harbour master he will retire). Originality and visual creativity each fell by 1 because the richest AI material had been cut.
-- **v1 to v2 (+3):** storytelling and character rose to 8 because the want was planted as a spoken promise early, so the later admission broke something. Structure stayed at 7: two objects (in example-film terms, the logbook and the brass key) still competed for the witness role.
+- **Treatment winner to v1 (+1):** theme fit rose by 2 because the turn became a visible choice between the two main characters (in example-film terms: Tomas letting Mara take the cloth, SH13). Originality and visual creativity each fell by 1 because the richest AI material had been cut.
+- **v1 to v2 (+3):** storytelling and character rose to 8 because the want was planted on screen early, so its later reversal mattered. Structure stayed at 7: two objects (in example-film terms, the lens cloth and the packed bag) still competed for the witness role.
 - **The jury's own forecast:** "if the three remaining fixes land, about 62". We never checked it; the author's notes changed the film first.
 
 ### Review findings worth reusing
 
 - **Backstory blocks lose younger viewers** unless they cause the turn. Keep them under about 30 seconds and tie them to the main relationship.
-- **A gesture to outsiders is not a moral turn.** An announcement made to people outside the main relationship did not read as a turn for cold viewers. The turn must be a visible choice toward the other person, reversing something we saw the hero do earlier. Example: Tomas earlier pulls the logbook away from Mara; at the turn he pushes it across the table to her.
-- **Plant the want on screen.** A late admission needs an earlier on-screen promise to break.
+- **The turn happens between the main characters.** Cold viewers read a visible choice toward the other main person as a turn. The choice should reverse something we saw earlier. Example: Tomas keeps the cloth to himself in SH09; at the turn he lets Mara take it (SH13).
+- **Plant the want on screen.** A late reversal needs an earlier on-screen want to break.
 - **Check the real frames, not the script.** In round 2 the reviewer pulled stills from the real footage and found the picture contradicted a spoken line. The best fix of that round was a **2x crop of the 4K frame**: 0 seconds, 0 credits, and it also removed a readable number plate.
 
 ## 6. The fixed-or-open table, and costing every fix
@@ -150,9 +150,9 @@ Every note from the previous round is carried forward in one table, so solved pr
 
 | Previous note | Status | Where |
 |---|---|---|
-| Logbook plays no part in the turn | Open | SH21-SH24 |
-| Tomas's refusal never said aloud | Fixed | SH05 new line |
-| Ferry time card in the wrong place | Fixed | SH16 |
+| The cloth is not seen again after the turn | Open | SH22 |
+| Tomas's refusal never said aloud | Fixed | SH04 new line |
+| Ferry time card in the wrong place | Fixed | SH15 |
 | Make the opening shorter | Not applied: author's decision (the routine stays on screen) | SH01-SH03 |
 
 **When the author overrules a reviewer, log it as "Not applied" with the reason.** Otherwise the next reviewer raises it again.
@@ -170,14 +170,14 @@ Late in production, prefer fixes that cost **zero seconds and zero credits:** re
 
 ## 7. The human author overrides
 
-Simulated reviewers judge a script. Only the people who know the real story can say whether it is true.
+Simulated reviewers judge a script. If the film is based on true events, only the people who lived them can say whether it is true.
 
 - **Gate:** nothing is generated, scripted in full or animated until the author approves the spine page. The approval, and the list of what exactly was approved, is written on the page.
 - **Open questions are numbered and gate specific fixes.** Each fix says which answer it depends on. A separate to-do lists what only humans can do: record consented voice samples (with delivery notes), take reference photos, film real inserts.
 
 ### The rebuild
 
-After round 2 (simulated 59/80, three of four simulated viewers voting yes), the author read the script and said it misrepresented the real story: it changed what happened and how it felt. **We rebuilt the spine instead of patching it.** The steps:
+After round 2 (simulated 59/80, three of four simulated viewers voting yes), the author read the script and said it did not match the facts as documented. **We rebuilt the spine instead of patching it.** The steps:
 
 1. Keep the pre-notes spine as a separate file for traceability.
 2. Write the author's corrections as facts, with their source (written notes).
@@ -193,7 +193,7 @@ For "The Keeper's Daughter", the equivalent would be the real Mara saying: "I ne
 
 **Planned:** stop the loop when the simulated jury gives storytelling 8/10 or more and the panel has no confusion about who, why, or what is at stake.
 
-**What happened:** round 2 reached storytelling 8, but one simulated viewer still voted no and two structural notes stayed open. Then the author's notes reopened the story. After the rebuild we stopped after one quick pass, for three reasons: the author had approved the spine; the remaining notes were taste decisions he had already made; and the deadline left no room for another full round. A static prompt check came next, and after that the human review board took over (see [03. Images and characters](03-images-and-characters.md) and [templates/review-board-card.md](../templates/review-board-card.md)).
+**What happened:** round 2 reached storytelling 8, but one simulated viewer still voted no and two structural notes stayed open. Then the author's notes reopened the story. After the rebuild we stopped after one quick pass, for three reasons: the author had approved the spine; the remaining notes were taste decisions the author had already made; and the deadline left no room for another full round. A static prompt check came next, and after that the human review board took over (see [03. Images and characters](03-images-and-characters.md) and [templates/review-board-card.md](../templates/review-board-card.md)).
 
 A practical rule from this:
 

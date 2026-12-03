@@ -66,7 +66,7 @@ Numbered answers exactly 1..<N>, then "STRONGEST VISUAL DETAILS FOUND": top 10.
 
 ```markdown
 # Materials digest: <PROJECT> (<DATE>)
-Tags: fact (sourced) · staged image of a fact · own words · REAL (footage/audio we have) · INVENTED (must be labelled)
+Tags (same names as in the shot list): `fact` (sourced) · `staged-fact` · `own-words` · `real` (footage/audio we have) · `invented` (must be labelled) · `private` (never on screen)
 
 ## 1. Hard limits
 Length, aspect, resolution, rating, subtitles, minimum AI share, real-footage cap, consent, banned content. What judges look for (with source).
@@ -109,14 +109,14 @@ The archive here is the director's research vault: notes from two interviews wit
 
 **Digest, section 7 (never on screen):** the interviewee's name, his family, his town, his health records [PRIVATE].
 
-The palm-on-the-glass gesture became Tomas's gesture in the lamp room (SH24) as an invented scene inspired by a real detail; the digest tags it "INVENTED, inspired by interview".
+The palm-on-the-glass gesture became Tomas's gesture in the lamp room (SH09) as an invented scene inspired by a real detail; the digest tags it "INVENTED, inspired by interview".
 
 ---
 
 ## Notes from use
 
 1. **"NOT FOUND" is the most useful answer.** It stops the model from filling gaps with plausible fiction, and the gaps list tells you exactly what to ask the author.
-2. **Tags travel.** REAL / UNCERTAIN / FEELING and [PRIVATE] tags from the extract were carried into the digest, the spine and every script draft. Reviewers later used them to catch a reconstruction presented as fact.
+2. **Tags travel.** Extraction tags (REAL / UNCERTAIN / FEELING and [PRIVATE]) say how sure the source is. In the digest each item also gets a truth tag from the shot-list set (`fact`, `staged-fact`, `own-words`, `real`, `invented`, `private`), and that tag was carried into the spine and every script draft. Reviewers later used it to catch a reconstruction presented as fact.
 3. **Private items are listed, not shown.** Including [PRIVATE] items in the report lets the writer understand the story, while the "never on screen" list keeps them out of the film.
 4. **Run a second, narrow pass.** The broad extract gives arcs; numbered follow-up questions give the gesture, the weather and the exact words a shot needs.
 5. **One digest, many writers.** Every treatment writer and reviewer worked from the same materials digest, so disagreements were about drama, not about facts.

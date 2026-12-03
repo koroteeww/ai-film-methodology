@@ -77,7 +77,7 @@ Known: <LIST> · Unknown (UNVERIFIED until tested): <MAX CLIP LENGTH, REFERENCE 
 Test: 1 image, 1 image-to-video at the shortest length, 1 real-face reference.
 Measure: credits per second, real resolution and fps, watermark, original-file download, moderation of real faces.
 GO only if: <ALL CRITERIA>. NO-GO fallback per point: <...>.
-Stop rules: balance under <RESERVE> -> stop and ask; a shot needs a 4th take -> stop and ask.
+Stop rules: balance under <RESERVE> -> stop and ask; every retake is a new card; a shot that fails its third take -> fallback, never a 4th take.
 
 ## Pilots
 | Pilot | What it tests | Cost (quoted) | Pass criterion | If it fails (fallback) |
@@ -85,28 +85,28 @@ Stop rules: balance under <RESERVE> -> stop and ask; a shot needs a 4th take -> 
 ## Budget
 Assumptions: generated share <N>%, average shot <N> s, image tries per frame <N>, retake multiplier <N>.
 | Item | Quantity | Unit price (<MONTH YEAR>) | Total |
-Reserve: 20-30%. Split: images <= 25%, video >= 65%, reserve >= 10%.
+Reserve: 25% on top of the priced plan. Split of the plan: images <= 25%, video the rest.
 ```
 
 ---
 
 ## Filled example: "The Keeper's Daughter"
 
-**Card for SH03 (as the human sees it):**
+**Card for SH05 (as the human sees it):**
 
 ```markdown
-Round: video round 1 · Round total: 410 credits · Balance: 2,140 · Reserve floor: 400
+Round: video round 1 · Round total: 410 credits · Balance: 2,140 · Reserve floor: 500
 
-### V-SH03 · Mara sees it · video · Seedance 2.5
+### V-SH05 · The ferry leaves at six · video · Seedance 2.5
 Uploads (in this order):
-- @Image1 = F-SH03 approved first frame (role: first frame)
+- @Image1 = F-SH05 approved first frame (role: first frame)
 - @Image2 = MARA-1 face anchor (role: face only)
-- @Audio1 = mara_voice_sample_calm.wav, 12 s (role: voice timbre only)
-Settings: 720p · 16:9 · 10 s · audio ON · count 1
-Estimated cost: ~70 credits (about 7 credits/s x 10 s, Seedance 2.5 at 720p, late-2026 prices)
-Preview: F-SH03 with a slow push-in, captions "0-3 watches / 3-6 line / 6-10 looks up"
-Prompt (editable): see video-prompts.md, SH03
-What to check: Tomas's lips stay still during the line; his gaze misses her face.
+- @Audio1 = refs/voice/MARA/mara_voice_sample_calm.wav, 12 s (role: voice timbre only)
+Settings: 720p · 16:9 · 15 s · audio ON · count 1
+Estimated cost: ~105 credits (about 7 credits/s x 15 s, Seedance 2.5 at 720p, late-2026 prices)
+Preview: F-SH05 with a slow push-in, captions "0-4 watches / 4-8 line / 8-15 he does not turn"
+Prompt (editable): see video-prompts.md, SH05
+What to check: Tomas's lips stay still during the line; he does not turn round.
 
 Before generation:  [Generate]  [Revise first]  [Not needed]
 ```
@@ -116,25 +116,25 @@ Before generation:  [Generate]  [Revise first]  [Not needed]
 ```json
 {
   "title": "The Keeper's Daughter - video round 1",
-  "budget": { "unit": "credits", "spent": 1740, "total": 4200 },
+  "budget": { "unit": "credits", "spent": 460, "total": 2600 },
   "candidates": {},
   "items": [
     {
-      "id": "V-SH03",
+      "id": "V-SH05",
       "round": "video round 1",
-      "title": "V-SH03 Mara sees it",
+      "title": "V-SH05 The ferry leaves at six",
       "kind": "video",
       "model": "seedance-2.5",
-      "settings": { "resolution": "720p", "aspect": "16:9", "duration_s": 10, "audio": true, "takes": 1 },
-      "est_cost": 70,
+      "settings": { "resolution": "720p", "aspect": "16:9", "duration_s": 15, "audio": true, "takes": 1 },
+      "est_cost": 105,
       "state": "agent",
-      "note": "Check: Tomas's lips stay still during the line; his gaze misses her face.",
+      "note": "Check: Tomas's lips stay still during the line; he does not turn round.",
       "refs": [
-        { "path": "frames/SH03/SH03_frame_APPROVED.png", "label": "F-SH03 approved first frame", "role": "first frame" },
+        { "path": "frames/SH05/SH05_frame_APPROVED.png", "label": "F-SH05 approved first frame", "role": "first frame" },
         { "path": "refs/mara_face_A.png", "label": "MARA-1 face anchor", "role": "face only" },
-        { "path": "refs/mara_voice_sample_calm.wav", "label": "Mara voice sample, 12 s", "role": "voice timbre only" }
+        { "path": "refs/voice/MARA/mara_voice_sample_calm.wav", "label": "Mara voice sample, 12 s", "role": "voice timbre only" }
       ],
-      "prompt": "See video-prompts.md, SH03 (full prompt pasted here on the real card).",
+      "prompt": "See video-prompts.md, SH05 (full prompt pasted here on the real card).",
       "results": [],
       "previous": [],
       "decision": "generate",
@@ -155,7 +155,7 @@ After the run the agent adds the take to `results`, sets `state` back to `human`
 | P2 | Real-face reference accepted by moderation | ~10 credits | Not refused | More stylised anchor |
 | P3 | Lamp beam consistency across two 8 s clips | ~110 credits | Same beam width and colour | Beam added as a light overlay in the edit |
 
-**Budget (late-2026 prices, approximate):** 42 shots, 281 s of AI video in the edit, ~300 s generated with trims. Video: 300 s x about 7 credits/s x 1.5 takes = about 3,150 credits. First frames: ~38 x 2.5 tries x about 2 credits = about 190 credits. With a 25% reserve: about 4,200 credits, plus a music subscription. Check the platform's credit price before you convert to money.
+**Budget (late-2026 prices, approximate):** the 23-shot example in [tools/examples](../tools/examples/shotlist.csv): 245 s of AI video in the edit, 275 s generated with trims. Video: 275 s x about 7 credits/s x 1 take = about 1,925 credits (the figure `tools/shotlist_check.py` prints). First frames: ~20 x 2.5 tries x about 2 credits = about 100 credits. With a 25% reserve on top: about 2,530 credits (budget total 2,600), plus a music subscription. Check the platform's credit price before you convert to money.
 
 ---
 

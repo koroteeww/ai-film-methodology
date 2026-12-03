@@ -49,27 +49,27 @@ Scored by: <HUMAN / AGENT ROLE>. Scores are a judgement, not a measurement.
 
 ## Filled example: "The Keeper's Daughter"
 
-| # | Criterion | Origin | Current script | A: The Storm | B: The Keeper's Daughter | C: The Last Log |
+| # | Criterion | Origin | Current script | A: The Last Watch | B: Lamp Lessons | C: The Ferry Ticket |
 |---|---|---|---|---|---|---|
-| 1 | Clear in one sentence by minute 1 | jury: storytelling | 3 | 3 | 5 | 2 |
-| 2 | Emotion for a stranger | jury: emotional impact | 3 | 4 | 4 | 3 |
+| 1 | Clear in one sentence by minute 1 | jury: story | 3 | 3 | 2 | 5 |
+| 2 | Emotion for a stranger | jury: story | 3 | 4 | 3 | 4 |
 | 3 | Originality | jury: originality | 2 | 3 | 4 | 4 |
-| 4 | Why AI is needed here | jury: use of the model | 3 | 5 | 4 | 3 |
-| 5 | Character development | jury: character | 3 | 2 | 4 | 3 |
-| 6 | Face consistency risk | own rule | 3 | 2 | 4 | 3 |
-| 7 | Fit to the theme (example theme: "connection") | jury: theme | 3 | 3 | 5 | 3 |
-| 8 | Not a list of events | own rule | 3 | 4 | 4 | 2 |
+| 4 | Why AI is needed here | jury: use of the tools | 3 | 5 | 3 | 4 |
+| 5 | Character development | jury: character | 3 | 2 | 3 | 4 |
+| 6 | Face consistency risk | own rule | 3 | 2 | 3 | 4 |
+| 7 | Fit to the theme (example theme: "connection") | jury: theme fit | 3 | 3 | 3 | 5 |
+| 8 | Not a list of events | own rule | 3 | 4 | 2 | 4 |
 | 9 | Enough material without inventing facts | own rule | 4 | 4 | 4 | 4 |
-| 10 | Feasible by the deadline | own rule | 4 | 2 | 4 | 3 |
-|   | **Total /50** | | **31** | **32** | **42** | **30** |
+| 10 | Feasible by the deadline | own rule | 4 | 2 | 3 | 4 |
+|   | **Total /50** | | **31** | **32** | **30** | **42** |
 
-**Why.** A has the most spectacle (a storm at sea) but three looks per face and a rescue that needs crowds; it is the riskiest to finish. B states its question by minute 1 ("will she get on the ferry?") and needs two faces in four sets. C, told through the keeper's logbook, is original but the logbook needs readable text, which image models must not render.
+**Why.** A has the most spectacle (the lamp keeping boats safe in a storm) but three looks per face and a rescue that needs crowds; it is the riskiest to finish. C states its question by minute 1 ("will she get on the ferry?") and needs two faces in four sets. B, told through the logbook he can no longer read, is original but the logbook needs readable text, which image models must not render.
 
-**Recommendation.** Write B. Borrow one storm-lit lamp-room shot from A (about 8 s, one extra set plate). Drop C.
+**Recommendation.** Write C. Borrow B's role reversal without the text: the lens cloth he cleans by touch, which she takes from him. Borrow one wide of the beam over the dark sea from A (about 8 s). Drop A's storm.
 
 **Decisions only the author can make.**
-1. Does Mara leave at the end? (Default: yes, she leaves, and the lamp lights behind her.)
-2. Is the performer playing Mara willing to record ten short lines? (Default: yes; otherwise six lines.)
+1. Does Mara leave at the end? (Default: no; at the ferry horn she walks back down the gangway.)
+2. Is the performer playing Mara willing to record her short lines? (Default: yes; otherwise her lines are played off-screen.)
 
 **Cheap test before spending.** Blind logline test with five strangers, two versions in swapped order ([logline-test-kit.md](logline-test-kit.md)).
 

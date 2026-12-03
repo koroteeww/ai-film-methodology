@@ -31,7 +31,7 @@ Add these when a shot carries a turn, a match cut or a tricky performance. They 
 | Field | What to write |
 |---|---|
 | Before -> after value | The emotional or story state change inside the shot |
-| Subject lock | Identifiers that must not change (face, hair, key on belt) |
+| Subject lock | Identifiers that must not change (face, hair, the cloth in his hand) |
 | Environment lock | Set elements that must not change (lens, window, rail) |
 | Blocking / screen direction | Who is left/right; which way they move; matches the previous shot |
 | Light | Source, direction, and any change during the shot |
@@ -49,7 +49,7 @@ Add these when a shot carries a turn, a match cut or a tricky performance. They 
 |---|---|---|
 | shot_id | Stable ID, never reused | SH01, SH02, ... (new shots get new IDs) |
 | act | Act number | 1-4 |
-| start, end | Seconds from the start of the content (after any mandatory intro) | decimals allowed |
+| start, end | Seconds from the start of the content (after any required opening clip) | decimals allowed |
 | dur_s | Seconds in the edit (`end - start`) | decimals allowed |
 | gen_s | Seconds to generate | whole number, >= dur_s for AI and HYB, 0 for REAL/STILL/CARD |
 | insert_s | Seconds of real footage inside an AI shot | usually 0 |
@@ -77,7 +77,7 @@ All limits are example values in a JSON config; set them from your contest's or 
 
 **Checked by hand, not by the script:** that every line in the script appears word for word in the shot's video prompt. That is part of the static prompt check ([04 Video generation](../docs/04-video-generation.md), section 7).
 
-[shot-list.csv](shot-list.csv) is an 8-row excerpt of the 42-shot example, so the runtime and shot-count checks fail on it by design; the per-shot checks pass.
+[shot-list.csv](shot-list.csv) is an 8-row excerpt of the 23-shot example in [tools/examples/shotlist.csv](../tools/examples/shotlist.csv) (same IDs, same shots), so the runtime and shot-count checks fail on it by design; the per-shot checks pass.
 
 Write the exact checker command into the script header so every agent runs the same check.
 
@@ -86,32 +86,32 @@ Write the exact checker command into the script header so every agent runs the s
 ## Filled example: "The Keeper's Daughter"
 
 ```markdown
-### SH03 · Mara sees it · 11.0-20.5 · edit 9.5 s · gen 10 s · AI · invented
+### SH07 · Mara sees it · 60.0-68.0 · edit 8 s · gen 10 s · AI · invented
 - Who / where: MARA, TOMAS · SET-1 LIGHTHOUSE KITCHEN · frame: NEW
 - Purpose: Mara notices that her father cannot see.
-- First frame: Mara in the doorway, front three-quarter, brows drawn together, mouth closed,
-  eyes on Tomas's hand; Tomas at the table, back to the window, wiping the saucer.
-- Action: Start: Mara watches. Change: she speaks; Tomas's hand stops on the saucer. End: Tomas
-  looks up toward her voice, slightly off her face; Mara's eyes drop to the ticket under the sugar tin.
-- Line: MARA (quiet, flat), invented: {You missed the cup again.} (5 words ~ 2 s)
+- First frame: Mara by the window, front three-quarter, brows drawn together, mouth closed,
+  eyes on Tomas's hand; Tomas at the table, the cup a hand's width from his fingers.
+- Action: Start: Mara watches. Change: her bag strap slides off her shoulder and she does not
+  catch it. End: the bag rests on the floor; Mara still looks at his hand.
+- Line: none
 - Camera: slow push-in on Mara.
 - Sound: kettle ticking as it cools, gulls far off; music M1 continues under.
 - Stamp / card: none
-- Source: F-SH03 first frame (Nano Banana Pro: two faces in one frame; refs MARA-1 and TOMAS-1 face anchors, SET-1 plate); provenance row F-SH03.
-- Risk: Tomas lip-syncs Mara's line; Tomas looks straight at her (kills the idea).
-- Success test: Does Tomas's gaze land beside Mara's face, not on it?
-- Fallback: first frame with slow push-in; line as subtitle only.
+- Source: F-SH07 first frame (Nano Banana Pro: two faces in one frame; refs MARA-1 and TOMAS-1 face anchors, SET-1 plate); provenance row F-SH07.
+- Risk: Mara smiles; the strap is caught instead of falling.
+- Success test: Does the bag end on the floor with Mara's eyes still on his hand?
+- Fallback: hold on Mara's face.
 
-### SH21 · Hand searches for the cloth · 150.0-158.0 · edit 8 s · gen 8 s · AI · invented
+### SH09 · Tomas cleans the lens by touch · 78.0-93.0 · edit 15 s · gen 15 s · AI · invented
 - Who / where: TOMAS · SET-3 LAMP ROOM · frame: REFRAME (same plate, new first frame)
-- Purpose: show, without words, that Tomas cannot see the cloth in front of him.
-- First frame: close on Tomas's right hand on the bench, the folded white cloth 10 cm to its left.
-- Action: Start: the hand pats the bench to the right. Change: it moves back, passes over the cloth
-  without touching it. End: the hand stops, flat, still.
+- Purpose: show, without words, that Tomas works the light by touch.
+- First frame: Tomas at the great lens in silhouette, the folded white cloth in his right hand, his face turned to the glass.
+- Action: Start: he wipes the lens in slow circles. Change: his fingers find the rim and follow it.
+  End: the hand stops, flat on the brass, still.
 - Line: none
 - Camera: static, locked-off.
-- Sound: lamp motor hum, wind on the glass; M3 low strings.
-- Fallback: approved first frame with slow push-in.
+- Sound: lamp motor hum, wind on the glass; M2 quartet.
+- Fallback: wide with his silhouette.
 ```
 
 The matching CSV rows are in [shot-list.csv](shot-list.csv).
@@ -122,7 +122,7 @@ The matching CSV rows are in [shot-list.csv](shot-list.csv).
 
 1. **Script as data.** We kept the script as one list of shot records in a builder script and generated everything else from it: the readable script, the CSV, the video prompts, the animatic data and the rough cut. Hand-edited copies drift; generated files carry "do not edit by hand". That builder script is not included in this repo (see [tools/README.md](../tools/README.md#not-included-and-why)); [tools/shotlist_check.py](../tools/shotlist_check.py) checks the CSV and the cards it produces.
 2. **Edit seconds and generation seconds are different columns.** Generation length is whole seconds with a minimum of 4-5 s; edit length can be fractional. Generate a little longer and trim. Keeping both columns made the paid-seconds budget exact.
-3. **Every card has a fallback.** Usually the approved still with a slow push-in. A failed generation after two takes never blocked the edit.
+3. **Every card has a fallback.** Usually the approved still with a slow push-in. A shot that failed its third take never blocked the edit.
 4. **Stable IDs.** We kept shot IDs stable across scenario versions so paid and approved clips stayed valid, gave new shots new IDs, and wrote "what changed and why" in each version.
 5. **The source code budgets image work.** REUSE / RE-FACE / REFRAME / NEW / PHOTO-EDIT tells you exactly how many new frames a version costs before you generate any.
 6. **Put the emotion in the first frame field.** The video model keeps the first frame's expression. A smiling first frame reads as a smiling scene even if the action says the face hardens.

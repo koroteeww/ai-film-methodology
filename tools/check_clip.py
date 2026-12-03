@@ -99,7 +99,7 @@ def main():
     ap = argparse.ArgumentParser(
         description="QA one generated clip: ffprobe facts, a 1 fps labelled contact sheet, "
                     "and an optional offline transcript compared with the expected line.",
-        epilog='Example: python tools/check_clip.py clips/SH05/SH05-take1__seedance-2.5__demo0005.mp4 --expected "The ferry leaves at six."')
+        epilog='Example: python tools/check_clip.py clips/SH05/SH05-take1__seedance-2.5__demo0012.mp4 --expected "The ferry leaves at six."')
     ap.add_argument("clip", help="video file to check")
     ap.add_argument("--expected", default="", help="the line the character should say (optional)")
     ap.add_argument("--out-dir", help="where to write .sheet.jpg and .check.json (default: next to the clip)")

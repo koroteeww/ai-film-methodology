@@ -67,7 +67,7 @@ Rules for writing it:
 
 ## Hard rules (do not break; read before doing anything)
 - No paid generation without `Generate` on the board card. Delegated runs only when named in chat.
-- Spend cap: 600 credits per session. Reserve: stop and ask under 400 credits.
+- Spend cap: 600 credits per session. Reserve: stop and ask under 500 credits (the 25% reserve).
 - Consent: Jo Sample (Mara) cleared for face and voice, form signed. Tomas is fully synthetic.
 - Rules files: rules/INDEX.md (7 rules).
 - How generation runs: the director clicks Generate in the platform page; the agent prepares uploads and prompt, then logs.
@@ -84,19 +84,19 @@ Rules for writing it:
 
 ## Status entries
 
-### 2026-05-08 17:05 · SH03 take 1 rejected; SH02 and SH21 kept
-- State: V-SH03 back on the board with one changed fragment (Tomas's eyes unfocused). SH27 waiting for Generate.
-- Balance: 2,070 credits (was 2,140); spent this session 70.
-- Decisions: SH21 uses Seedance 2.0 fast as its fallback (2026-05-08, director).
-- Next loop step: wait for the verdict on V-SH03 revised; then SH27.
+### 2026-05-08 17:05 · SH05 take 1 rejected; SH03 and SH06 kept
+- State: V-SH05 retake card (take 2) on the board with one changed fragment (Tomas does not turn); it runs only after Generate. SH07 waiting for Generate.
+- Balance: 2,035 credits (was 2,140); spent this session 105.
+- Decisions: SH06 runs on Seedance 2.0 fast to save credits (silent insert) (2026-05-08, director).
+- Next loop step: wait for the decision on the V-SH05 retake card; then SH07.
 
 ## Open questions for the human
 Look at:
-1. review/queue.json, card V-SH03: the changed prompt line.
+1. review/queue.json, card V-SH05: the changed prompt line.
 Decide:
 2. Subtitles burned in on the unlisted link. [yes]
 Facts only you know:
-3. Who filmed REAL-01 (the harbour-wall waves)? (for the disclosure)
+3. Who filmed REAL-01 (the harbour at dawn, SH02)? (for the disclosure)
 
 ## How to rebuild the current cut
 1. python tools/shotlist_check.py shots/shot-list.csv --config shots/shotlist_config.json

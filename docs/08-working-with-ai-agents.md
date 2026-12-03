@@ -26,7 +26,7 @@ The split is simple: **the human is the scarce resource, and the agent's job is 
 - **The main agent reviews each output** against the script and the rules before integrating it.
 - **Simulated panels are simulated.** When subagents score a script as "jury" or "audience", label the scores as simulated. They are useful for finding weak spots, not as evidence. See [02-review-loop.md](02-review-loop.md) and [../templates/simulated-review-panel.md](../templates/simulated-review-panel.md).
 
-One of our parallel runs (Days 2-3) had eight tracks: an image guide, a platform guide, submission drafts, a rules re-check, upload folders with blurred faces, real-footage prep, the edit toolchain, and a whole-film animatic with placeholders. Four went to subagents in the background; the main agent did the rest. Everything was integrated the same evening.
+One of our parallel runs (Days 2-3) had eight tracks: an image guide, a platform guide, entry-text drafts, a rules re-check, upload folders with blurred faces, real-footage prep, the edit toolchain, and a whole-film animatic with placeholders. Four went to subagents in the background; the main agent did the rest. Everything was integrated the same evening.
 
 ---
 
@@ -63,7 +63,7 @@ The author can hand a bounded run to the agent: "use up to N credits for these f
 - every variant is kept and logged, with the agent's choice and reason written down, so the author can overrule it;
 - the run stops at the allowance, the reserve, or a shot that keeps failing.
 
-**Keep it that simple.** An early, more complex board was rejected by the author. One choice plus one text field is what a tired human will actually use at midnight.
+**Keep it that simple.** An early, more complex board was rejected by the author. One choice plus one text field is what a tired human will actually use late at night.
 
 ### Why the gate exists
 
@@ -90,7 +90,7 @@ Decide (one word each):
 3. Subtitles burned in on the unlisted link. [yes]
 4. TOMAS's voice synthetic, not a recorded actor. [yes]
 Facts only you know:
-5. Who filmed the harbour-wall waves clip, REAL-01? (for the disclosure)
+5. Who filmed the harbour-at-dawn clip, REAL-01 (SH02)? (for the disclosure)
 Already applied (tell me if you disagree):
 - Prices corrected; budget re-totalled.
 ```
@@ -108,7 +108,7 @@ Price models per second of output and build a table:
 - frames: shots x about 3 tries x price per image;
 - optional cheap motion drafts;
 - final clips: seconds x price per second x a retake multiplier (1.5-2);
-- a reserve for bad generations (20-30% in planning).
+- a reserve for bad generations: 25% on top of the priced plan (the figure `tools/shotlist_check.py` prints).
 
 Compare paths. In our case, 720p plus a separate upscale was about 2-3x cheaper than native 1080p, and the newest model at 1080p was about 4x the cheapest path (late 2026 prices). Forecast the whole film at 1, 1.5 and 2 takes per shot.
 
@@ -116,11 +116,11 @@ Compare paths. In our case, 720p plus a separate upscale was about 2-3x cheaper 
 
 | Rule | Value we used |
 |---|---|
-| Credit split | images up to 25%, video at least 65%, reserve 10% |
-| Stop and ask | balance falls under the reserve, or a shot needs a 4th take |
+| Credit split | of the priced plan: images up to about 25%, video the rest; plus a 25% reserve on top |
+| Stop and ask | balance falls under the reserve; or a shot has failed three takes (use the fallback, never a 4th take) |
 | Per-run check | compare the on-screen price with the expected per-shot cost; if much higher, stop (usually wrong resolution, model or length) |
 | Log spend | credits before and after every run, written into the queue file |
-| Takes | one take per clip by default; a second only after an explicit `Revise` |
+| Takes | one take per clip by default; each retake is a new card with one change, run only after the author approves it; at most two retakes (three takes), then the fallback |
 | Session allowance | the author names a credit allowance for an autonomous run; the agent reports spend verified by before/after balance |
 
 Default to one take: two of three tested shots were accepted on take 1, and a blanket second take would have cost about 25% more. Also check defaults: one tool defaulted to 1080p and cost about 2x until switched to 720p by hand.
@@ -137,7 +137,7 @@ Before any batch, run a small pilot that answers one question cheaply:
 
 - **Model limits.** Clip length, last-frame input, reference count. Anything marked `UNVERIFIED` in the rules check gets one test.
 - **Real faces.** One low-resolution run with a frame carrying a real person's likeness, to see whether the platform refuses it.
-- **Speech.** Two or three short speech shots on the candidate models, to pick the model for dialogue. We planned four such pilots and intended the expensive model only for dialogue and a few key shots; in the end the newer model was used for every clip, and that choice was priced on the board before any clip ran.
+- **Speech.** Two or three short speech shots on the candidate models, to pick the model for dialogue. We planned four such pilots and intended the expensive model only for dialogue and a few key shots; in the end the newer model was used for almost every clip (two early test takes on the cheaper 2.0 fast tier were kept), and that choice was priced on the board before any clip ran.
 - **The board itself.** One card end to end before filling the board with 45.
 
 Then batch. Our clips started one card at a time. Once the loop was proven, the author delegated the rest in batches of five: the agent generates a batch, runs the automated clip check (contact sheet, stats), puts results on the cards and sends the clips; the author watches and keeps or redoes. One shot was refused twice by the platform's filter (the credits were refunded); its approved still with a slow push-in went into the cut instead. See [04-video-generation.md](04-video-generation.md) and [../templates/clip-qa-checklist.md](../templates/clip-qa-checklist.md).
@@ -220,7 +220,7 @@ Example:
 # Ask about images with the images
 Rule: when asking the author about photos or frames, show a small labelled
 sheet (A, B, C with file names and date/place in words) and ask about letters.
-Why: a question about "contact sheet #878-885" could not be answered.
+Why: a question about "contact sheet #12-19" could not be answered.
 How to apply: build the sheet, attach it, ask "A, B or C?".
 ```
 
@@ -250,19 +250,19 @@ These came from the author's feedback and became memory files.
 
 ## 10. The real timeline
 
-About eleven days from reading the rules to a submitted film, numbered as in [00-overview.md](00-overview.md). Phases, not personal dates.
+About eleven days from reading the rules to a finished, delivered film, numbered as in [00-overview.md](00-overview.md). Phases, not personal dates.
 
 | Day | Phase | What the agent side looked like |
 |---|---|---|
 | 1 | Rules and fit | Contest pages read from primary sources and saved; requirements, package, prohibited content and dates put in a per-contest JSON (template: [../templates/contest-rules.json](../templates/contest-rules.json)); existing material tested against eligibility and rejected; a generation log and a rules file started. |
-| 2-3 | Fact base and parallel tracks | A fact base built from the source archive; first scenarios; a rules re-check report (form source read); a production plan; eight parallel tracks (guides, submission drafts, upload folders with blurred faces, edit toolchain); a whole-film animatic with placeholders. |
+| 2-3 | Fact base and parallel tracks | A fact base built from the source archive; first scenarios; a rules re-check report (form source read); a production plan; eight parallel tracks (guides, entry-text drafts, upload folders with blurred faces, edit toolchain); a whole-film animatic with placeholders. |
 | 4 | Story options and the gate | Jury-criteria research; three concepts scored on a rubric; a blind logline test kit prepared (not run); a paid test on the video platform; the review board built; the vendor prompt skill reviewed (self-update blocked); the first `NEXT.md` hand-off. |
 | 5-6 | Rewrite and research | Little agent activity in the files; the story was reworked toward spoken lines, and deep research on drama craft and video prompting became written rules. |
 | 7 | Script by subagent roles | Production pipeline plan; treatments by writer subagents, then simulated jury, audience and script-doctor rounds; a phone shoot of real inserts. |
 | 8 | Spine rebuilt | The author's notes forced a rebuild of the spine the same day; image prompts for every shot; faces round, then frames round on the board, part of it a delegated image run within a named credit allowance. |
 | 9 | Frames approved, clips start | Every first frame approved on the board; a static prompt check before any spend; motion prompts; the video board with one card per clip; clips generated one card at a time. |
 | 10 | Clips and edit | Remaining clips in delegated batches of five with per-clip checks; rough cut; edit plan for text on screen, subtitles and music; instrumental score; mix; final master. |
-| 11 | Submit | QC; unlisted link tested; disclosure and texts trimmed to the form; post-submission steps done; confirmation saved; hand-off updated with what to keep and for how long. |
+| 11 | Deliver | QC; unlisted link tested; disclosure and texts trimmed to the form's limits; hand-off updated with what to keep and for how long. |
 
 Two lessons from the shape of this table:
 
@@ -278,7 +278,7 @@ Two lessons from the shape of this table:
 | The agent ran a paid test alone, with one weak reference and a back-view prompt; credits wasted, nothing usable. | The review board as a hard gate: uploads, prompt and cost shown first; the author approves; a verdict on each result. |
 | A more complex board was rejected. | One decision plus one edit field per card. |
 | Faces rejected after frames were built on them. | Faces round first, on 2-3 models; frames only on approved anchors. |
-| Questions about "sheet #878-885" could not be answered. | Labelled image sheets; ask about letters. |
+| Questions about "sheet #12-19" could not be answered. | Labelled image sheets; ask about letters. |
 | A small subtitle-timing issue was reported as "don't use the files" and caused a panic. | Severity, timestamps and effect first; ask before redoing. |
 | The cut was rebuilt after every accepted clip (6-7 minutes each). | Batch changes; rebuild on request. |
 | A vendor skill asked the agent to download and run an update each session. | Blocked; rules kept as a digest; the owner decides. |
@@ -292,7 +292,7 @@ Two lessons from the shape of this table:
 **Set-up**
 - [ ] Roles written down: the author decides taste and truth; the agent proposes and builds.
 - [ ] Review board running; one decision per card; cost shown per card and per round.
-- [ ] Spend rules set: credit split, reserve, stop at reserve or 4th take, log before/after balance.
+- [ ] Spend rules set: credit split, 25% reserve, stop at the reserve or after three failed takes (then the fallback), log before/after balance.
 - [ ] Generation log, download check and clip check in place before the first paid batch (only the clip checker ships in [../tools/](../tools/README.md); the logger and download checker are described there under "Not included").
 
 **Every paid round**

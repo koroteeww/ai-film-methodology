@@ -80,10 +80,10 @@ Make the build fail when layers disagree:
 A shot record for the example film:
 
 ```
-{ "id": "SH14", "loc": "LAMP ROOM", "kind": "AI", "dur_s": 6.5, "gen_s": 8,
-  "beats": [[0, 3, "TOMAS runs his fingers along the lens rim"],
-            [3, 8, "he stops, finds the smear by touch, {SAY}"]],
-  "talk": [["TOMAS", "quiet, matter-of-fact", "Still clean enough to see by."]],
+{ "id": "SH11", "loc": "LAMP ROOM", "kind": "AI", "dur_s": 13, "gen_s": 15,
+  "beats": [[0, 5, "TOMAS runs his fingers along the lens rim"],
+            [5, 15, "he stops, finds the smear by touch, {SAY}"]],
+  "talk": [["TOMAS", "quiet, matter-of-fact", "The light doesn't need my eyes."]],
   "cam": "slow push-in", "sound": "lamp motor hum", "stamp": null }
 ```
 
@@ -117,8 +117,8 @@ Clips are trimmed from their start to the edit length.
 ### Stills in a video timeline
 Fit the photo over a blurred, darkened copy of itself (no AI fill), then a slow 6-8 % zoom. Supersample to avoid jitter: scale to 2x before `zoompan`, output at 1x.
 
-### Third-party intro clips
-An official intro may come in a professional codec with transparency and no sound. Probe it first (length, resolution, fps, alpha). Composite it over the film's first background colour rather than assuming a plain clip. Strip timecode and metadata before the concat: `-map_metadata -1 -dn -write_tmcd 0`.
+### Clips you did not make (intros, logos)
+If your rules require an official intro or outro clip, it may come in a professional codec with transparency and no sound. Probe it first (length, resolution, fps, alpha). Composite it over the film's first background colour rather than assuming a plain clip. Strip timecode and metadata before the concat: `-map_metadata -1 -dn -write_tmcd 0`.
 
 ### timeline.json and the EDL
 The same pass that assembles the cut writes:
@@ -250,7 +250,7 @@ model.transcribe(clip, language="en", vad_filter=True,
                  vad_parameters=dict(threshold=0.2))
 ```
 
-Allow skipping Whisper with an environment variable when it is too slow; the contact sheet and probe still run.
+Allow skipping Whisper when it is too slow (`tools/check_clip.py --no-transcribe`); the contact sheet and probe still run.
 
 ---
 
@@ -290,10 +290,10 @@ ffmpeg -i final_1080p.mp4 -af ebur128=peak=true \
 Read: integrated LUFS, true peak, black stretches over 1 s, frozen stretches over 4 s. Add ffprobe duration and file size. Also check for clipping, and watch the subtitles on a phone.
 
 ### Rules checks
-- Content length inside the window, excluding intro and credits; total file under the size cap.
+- Content length inside the window, excluding whatever your rules exclude (titles, credits, a required intro); total file under the size cap.
 - Resolution, aspect ratio and container as required; plays end to end.
 - Subtitles visible without clicks, plus the `.srt`.
-- Rating scan, including backgrounds: no logos, brands, flags, officials or religious buildings.
+- Rating scan, including backgrounds: nothing your rules ban (for example logos, brands, flags).
 - Consents on file; consenting people have reviewed the cut.
 - AI share recomputed from the final timeline; provenance table rebuilt.
 - AI disclosure card in the film and the disclosure text ready ([ai-disclosure.md](../templates/ai-disclosure.md)).
@@ -322,7 +322,7 @@ Full list: [submission-checklist.md](../templates/submission-checklist.md).
 | Subtitles out of sync in `-ss` test slices | Wrong test renders | `setpts` wrap around the `ass` filter |
 | Python's simple server could not seek video | Animatic could not jump to a shot | Range-aware server returning 206; set `currentTime` after metadata loads |
 | A half-written file looked finished | Risk of uploading a broken file | Write `.part`, rename on success |
-| Third-party intro had alpha and odd streams | Concat failures, wrong background | Probe, composite over the first background colour, strip metadata and timecode |
+| A supplied clip had alpha and odd streams | Concat failures, wrong background | Probe, composite over the first background colour, strip metadata and timecode |
 | Scratch voice too slow | One character hard to follow in previz | Natural rate for scratch voices |
 
 ---
@@ -338,7 +338,7 @@ Full list: [submission-checklist.md](../templates/submission-checklist.md).
 **Assembly**
 - [ ] Every segment 1280x720, 30 fps, yuv420p, AAC 48 kHz stereo; concat with `-c copy`.
 - [ ] `timeline.json` and `EDL.md` written by the same pass; text and music anchored to shot IDs.
-- [ ] Intro probed; metadata and timecode stripped.
+- [ ] Any required intro or outro clip probed; metadata and timecode stripped.
 - [ ] Picture locked before music; redos keep their length.
 
 **Text**

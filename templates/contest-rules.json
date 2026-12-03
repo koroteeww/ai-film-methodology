@@ -22,12 +22,12 @@
     "form": {"value": "narrative short film", "source": "R1"}
   },
   "runtime": {
-    "content_s": {"value": [240, 420], "excludes": ["opening intro", "end credits"], "source": "R1"},
-    "file_max_s": {"value": 480, "source": "R1"}
+    "content_s": {"value": [180, 480], "excludes": ["opening titles", "end credits"], "source": "R1"},
+    "file_max_s": {"value": 600, "source": "R1"}
   },
   "delivery": {
     "aspect": {"value": "16:9", "source": "R1"},
-    "min_resolution": {"value": "1080p", "source": "R1"},
+    "min_resolution": {"value": "720p", "source": "R1"},
     "container": {"value": "mp4 (H.264, AAC)", "source": "Q1"},
     "subtitles": {"value": "English, burned in", "source": "R1"},
     "upload": {"value": "unlisted video link", "source": "F1"},
@@ -61,8 +61,8 @@
     "jury": {"value": "UNVERIFIED", "source": null}
   },
   "checker_config": {
-    "_note": "Copy into shots/shotlist_config.json for tools/shotlist_check.py; narrow content_s to your own target runtime. null = not checked.",
-    "content_s": [240, 420],
+    "_note": "Merge into shots/shotlist_config.json (start from a copy of tools/examples/shotlist_config.json) for tools/shotlist_check.py; narrow content_s to your own target runtime. null = not checked.",
+    "content_s": [180, 480],
     "max_real_share": 0.15,
     "min_ai_share": null
   },

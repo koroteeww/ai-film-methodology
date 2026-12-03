@@ -2,7 +2,7 @@
  "title": "The Keeper's Daughter - review board (example)",
  "budget": {
   "unit": "credits",
-  "spent": 10,
+  "spent": 6,
   "total": 400
  },
  "candidates": {
@@ -21,26 +21,36 @@
   {
    "id": "SH05-frame",
    "round": "round 1 - keyframes",
-   "title": "SH05 keyframe: Mara at the kitchen window",
+   "title": "SH05 keyframe: Mara at the kitchen window, Tomas at the table",
    "kind": "image",
-   "model": "gpt-image-2.6",
+   "model": "nano-banana-pro",
    "settings": {
     "aspect": "16:9",
     "resolution": "2k",
     "takes": 2
    },
-   "est_cost": 8,
+   "est_cost": 4,
    "state": "human",
-   "note": "The first frame decides the mood: she is about to say the ferry leaves at six, so her jaw is set and she does not smile.",
+   "note": "The first frame decides the mood: she is about to say the ferry leaves at six, so her jaw is set and she does not smile. Two faces in one frame, so Nano Banana Pro.",
    "cand_group": "mara",
    "refs": [
     {
      "path": "provenance/refs/mara_face_A.png",
      "label": "Mara face A",
      "role": "face only"
+    },
+    {
+     "path": "provenance/refs/tomas_face_A.png",
+     "label": "Tomas face A",
+     "role": "face only"
+    },
+    {
+     "path": "provenance/refs/kitchen_plate.png",
+     "label": "Kitchen plate, dawn",
+     "role": "set and light only"
     }
    ],
-   "prompt": "Medium shot, LIGHTHOUSE KITCHEN, early morning. MARA (28) stands at the window, coat half on, one hand on the strap of a packed bag, turned toward her father off-screen. Jaw set, brows drawn together, mouth closed. Cold blue window light on her face, warm stove glow behind. 35mm lens, shallow depth of field, 16:9.",
+   "prompt": "Medium shot, LIGHTHOUSE KITCHEN at dawn. MARA (28) stands at the window, coat on, one hand on the strap of a packed bag, eyes on her father. Jaw set, brows drawn together, mouth closed. TOMAS (64) sits at the table half turned away from her, wiping a cup. Cold blue window light on her face, warm stove glow behind him. 35mm lens, shallow depth of field, 16:9.",
    "results": [],
    "previous": [],
    "decision": "",
@@ -49,28 +59,23 @@
   {
    "id": "SH09-frame",
    "round": "round 1 - keyframes",
-   "title": "SH09 keyframe: Tomas cleans the lens",
+   "title": "SH09 keyframe: Tomas cleans the lens (silhouette wide)",
    "kind": "image",
    "model": "seedream-v5-pro",
-   "est_cost": 3,
+   "est_cost": 2,
    "state": "human",
-   "refs": [
-    {
-     "path": "provenance/refs/tomas_face_A.png",
-     "label": "Tomas face A",
-     "role": "face only"
-    }
-   ],
-   "prompt": "Close-up, LAMP ROOM. TOMAS (64) cleans the great lens by touch, eyes unfocused, lips pressed together. Amber lamp light.",
+   "refs": [],
+   "prompt": "Wide, LAMP ROOM at night. TOMAS (64) in silhouette against the great lens, cleaning it by touch, his face turned to the glass and not visible. Amber lamp light, blue night outside.",
    "results": [
     {
      "path": "provenance/gens/SH09/SH09__seedream-v5-pro__demo0003.png",
-     "info": "seedream-v5-pro, 3 credits"
+     "info": "seedream-v5-pro, 2 credits"
     }
    ],
    "previous": [],
    "decision": "",
-   "edits": ""
+   "edits": "",
+   "note": "Seedream is our plate and landscape model, so this card is a wide with Tomas in silhouette, no face; it doubles as the shot's fallback."
   },
   {
    "id": "SH03-frame",

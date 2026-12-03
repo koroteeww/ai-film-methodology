@@ -16,9 +16,9 @@ The section layout below follows what worked for us with Seedance 2.5. Its secti
 
 【Reference Asset Roles】
 Use @Image1 as the first frame.
-This first frame defines <PEOPLE AND POSITIONS>, <SET>, <LIGHT>, <CAMERA POSITION>.
+It fixes <PEOPLE AND POSITIONS>, <SET>, <LIGHT>, <CAMERA POSITION>.
 <NAME> is the <PERSON DESCRIPTION IN @Image1, BY CLOTHES OR POSITION>.
-Use @Image2 for <NAME>'s face and hair only, without changing the first-frame composition defined by @Image1.
+Use @Image2 for <NAME>'s face and hair only; the layout of @Image1 stays as it is.
 @Audio1 is a sample of <NAME>'s voice: use it only for the sound of the voice.
 <NAME> says only the dialogue below, never the words of @Audio1.
 
@@ -88,7 +88,7 @@ Same characters, same light, continuous action.
 | Text appears | Add the ban line; pick another take; never fix in the prompt only |
 | Silent character's lips move | "<NAME> keeps <their> mouth closed and listens" at the start |
 | Wrong action order | Fewer beats; one change per time range; explicit end state |
-| Both takes fail | Stop. Use the fallback on the shot card. |
+| The third take fails too | Stop. Use the fallback on the shot card; no fourth take. |
 
 ## Redo table
 Balance before: <CREDITS>
@@ -98,30 +98,30 @@ Then, per redo, only the changed prompt fragment and: "Everything else as in the
 
 ---
 
-## Filled example: "The Keeper's Daughter", SH03
+## Filled example: "The Keeper's Daughter", SH05
 
-**Seedance 2.5 (gen 10 s, 720p, 16:9, audio on):**
+**Seedance 2.5 (gen 15 s, 720p, 16:9, audio on):**
 
 ```text
 【Generation Goal】
-In a lighthouse kitchen at dawn, Mara quietly tells her father he missed the cup again, and he looks
-up toward her voice without finding her face.
+In a lighthouse kitchen at dawn, Mara tells her father the ferry leaves at six, and he does not
+turn round.
 
 【Reference Asset Roles】
 Use @Image1 as the first frame.
-This first frame defines Mara in the doorway on the left, Tomas at the table on the right, the
-kitchen, the cold dawn light and the camera position.
-Mara is the woman in the navy coat in the doorway. Tomas is the grey-haired man at the table.
-Use @Image2 for Mara's face and hair only, without changing the first-frame composition defined by @Image1.
+It fixes Mara at the window on the left, Tomas at the table on the right, the kitchen, the cold
+dawn light and the camera position.
+Mara is the woman in the navy coat at the window. Tomas is the grey-haired man at the table.
+Use @Image2 for Mara's face and hair only; the layout of @Image1 stays as it is.
 @Audio1 is a sample of Mara's voice: use it only for the sound of the voice.
 Mara says only the dialogue below, never the words of @Audio1.
 
 【Event Script】
-0-3 seconds: Mara watches Tomas wipe the saucer. Tomas keeps his mouth closed.
-3-6 seconds: Use English. Mara speaks quietly and flatly: {You missed the cup again.} Tomas keeps his
-mouth closed and listens; his hand stops on the saucer.
-6-10 seconds: Tomas lifts his head toward the doorway; his eyes land just to the side of Mara's face.
-Mara's eyes drop to the ticket under the sugar tin. At the end both are still.
+0-4 seconds: Mara watches Tomas wipe a cup, her hand on the bag strap. Tomas keeps his mouth closed.
+4-8 seconds: Use English. Mara speaks quietly and flatly: {The ferry leaves at six.} Tomas keeps his
+mouth closed and listens; his hand stops on the cup.
+8-15 seconds: Tomas does not turn; he goes on wiping the cup, more slowly. Mara's hand tightens on
+the strap. At the end both are still, Mara looking at his back.
 
 【Camera】
 Slow push-in on Mara, from medium shot to medium close-up.
@@ -131,7 +131,7 @@ Slow push-in on Mara, from medium shot to medium close-up.
 
 【Maintain Consistency】
 Keep faces, clothes and the kitchen exactly as in @Image1. Only 2 people on screen.
-No text, letters, logos or flags anywhere. The ticket stays blank.
+No text, letters, logos or flags anywhere. The bag has no writing.
 ```
 
 **Seedance 2.0 fast fallback:**
@@ -139,16 +139,16 @@ No text, letters, logos or flags anywhere. The ticket stays blank.
 ```text
 In a lighthouse kitchen at dawn, a young woman in a navy coat speaks quietly to her father at the table; slow push-in.
 Image 1 is the first frame. Keep the same faces, clothes, setting and light as Image 1.
-First, the woman watches the man wipe a saucer. Use English. Then the woman speaks (quietly, flatly):
-"You missed the cup again." Speak exactly this line once. No other speaker. The man keeps his mouth
-closed. Finally, the man lifts his head toward her voice and the woman looks down at the table.
+First, the woman watches the man wipe a cup. Use English. Then the woman speaks (quietly, flatly):
+"The ferry leaves at six." Speak exactly this line once. No other speaker. The man keeps his mouth
+closed. Finally, the man goes on wiping the cup without turning, and the woman grips her bag strap.
 Camera: slow push-in on the woman.
 Sound: a kettle ticking, distant gulls.
 Normal human eyes. No subtitles. No background music: only the dialogue named above and natural ambience.
 No text, letters, logos or flags.
 ```
 
-**Redo (take 1 rejected):** Tomas looked straight at Mara. Changed fragment: "6-10 seconds: Tomas turns his head toward the doorway but his eyes stay unfocused, aimed at the door frame beside Mara." Everything else as in the approved prompt. Cost: one 10 s run at 720p.
+**Retake (take 1 rejected):** Tomas turned to face Mara. Changed fragment: "8-15 seconds: Tomas keeps his back to her; his head does not turn; he goes on wiping the cup, more slowly." Everything else as in the approved prompt. A new card with this fragment and its cost (one 15 s run at 720p, about 105 credits) goes on the board for approval.
 
 ---
 
@@ -159,4 +159,4 @@ No text, letters, logos or flags.
 3. **Listeners keep their mouths closed, in words.** Without it, several characters lip-synced the same line. A voice sample must be declared as timbre only, or the model may speak its words. Pad audio references shorter than about 2 s with silence.
 4. **No music or subtitles in generated clips.** Music comes from the edit, where it can be changed; if a take has music under the dialogue, pick another take, because removing it damages the voice. Never upload released songs as audio references.
 5. **Slow means fewer actions, not "very slow".** A 4 s clip moved too fast; "just stands and looks" gave too little. Two or three small actions plus one camera move worked. For emotion: a trigger plus two visible cues (fingers stop, gaze lifts, breath catches), never tears, laughter and trembling in one clip.
-6. **Change one thing per retake, then stop.** Default to one take for silent shots (two of three test shots passed on take 1). After two failures, use the fallback. If the model refuses a harmless shot twice, use the still with a slow push rather than fighting the filter.
+6. **One change per retake, at most two retakes.** Default to one take (two of three test shots passed on take 1). Each retake is a new card the human approves. If the third take also fails, use the fallback; never a fourth take. If the model refuses a harmless shot twice, use the still with a slow push rather than fighting the filter.

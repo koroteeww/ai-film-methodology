@@ -91,21 +91,21 @@ Practical rules an AI screenwriter can apply shot by shot. No theory essays.
 
 PROJECT CONTEXT (context only)
 - Film: 5 min, 16:9, for an AI film contest, about 95% generated.
-- Clips: 4-15 s, about 42 shots, image-to-video from approved first frames.
-- Speech: ten short English lines spoken on camera by two characters.
+- Clips: 4-15 s, about 23 shots, image-to-video from approved first frames.
+- Speech: five short English lines spoken on camera by two characters.
 - Spine: a daughter decides whether to leave the island where her father, the
-  lighthouse keeper, is losing his sight. Acts: kitchen, harbour, lamp room, ferry deck.
-  Motif: the brass lamp-room key.
-- Hard limits: no text in generated images; no logos, flags or religious buildings;
+  lighthouse keeper, is losing his sight. Acts: kitchen, lamp room, ferry deck and harbour.
+  Motif: the lens cloth.
+- Hard limits: no text in generated images; no logos, flags or modern buildings;
   one real performer (signed consent) plays the daughter; the father is fully synthetic.
 
 THE PROBLEM WE OBSERVED
-Two of five test viewers read the father's missed teacup as clumsiness, not failing
+Two of five test viewers read the father's missed cup handle as clumsiness, not failing
 sight. In two test clips the father's lips moved while the daughter spoke.
 
 TRACK 1: SEEDANCE PROMPTING
 Read first: the official Seedance 2.5 prompt guide; BytePlus ModelArk model docs.
-Questions 1-9 as in the template. Rewrite these test prompts: <SH03 prompt>, <SH21 prompt>.
+Questions 1-9 as in the template. Rewrite these test prompts: <SH05 prompt>, <SH13 prompt>.
 
 TRACK 2: the vendor's Seedance prompt-optimizer skill (sd25-pe).
 
@@ -120,7 +120,7 @@ SOURCES / OUTPUT FORMAT: as in the template.
 
 1. **Give the observed problem, not just the topic.** "A viewer could not tell who anyone was" produced specific fixes (name relations aloud once, caption them in the edit, return to an anchor image). A topic alone produced general essays.
 2. **Ask for evidence labels and a "could not verify" list.** Official, platform and community claims carry different weight. Labels let you test the doubtful ones cheaply instead of trusting them.
-3. **Audit the report against your own facts.** Our report repeated an unverified detail that came from our own brief, reordered real events for drama, and proposed back-view shots that broke a face rule. Keep a "rejected claims" table with the reason for each.
+3. **Audit the report against your own facts.** Our report repeated an unverified detail that came from our own brief, reordered documented events for drama, and proposed back-view shots that broke a face rule. Keep a "rejected claims" table with the reason for each.
 4. **Digest it into a short rules file with a precedence order.** Owner's hard rules beat the research digest, which beats older notes. State in the digest that none of the proposed prompts were actually rendered.
 5. **Say "do not research the people in the story".** For a film based on real events, the context section is context only. Otherwise the tool spends its budget on the people instead of the craft.
 6. **Third-party output stays private.** Summarise what you learned in a few lines in your own words and name the source. Do not republish the report or the vendor's guide.

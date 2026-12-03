@@ -50,7 +50,7 @@ the object or goal <Y/N>. Missing at 0:40: <LIST>.
 
 ## Filled example: "The Keeper's Daughter", animatic v1
 
-Clip: first 60 s (SH01-SH07: title card, approved first frames with slow push-ins, one real waves shot, scratch voices for two lines, no captions).
+Clip: first 60 s (SH01-SH06: title card, the real harbour shot, approved first frames with slow push-ins, a scratch voice for one line, no captions).
 Viewers: V1 45, accountant; V2 19, student; V3 60, retired pilot.
 
 | Q | V1 | V2 | V3 | Right? |
@@ -59,15 +59,15 @@ Viewers: V1 45, accountant; V2 19, student; V3 60, retired pilot.
 | 2 Who is the woman, how related? | "His daughter" | "Daughter" | "Nurse or daughter" | 2/3 |
 | 3 Where are they? | "A house by the sea" | "Island" | "Lighthouse" | 1/3 |
 | 4 What does she want? | "No idea" | "To leave?" | "To look after him" | 0/3 |
-| 5 What is the problem? | "He spilled tea" | "He's old" | "He can't see well" | 1/3 |
+| 5 What is the problem? | "He's clumsy" | "He's old" | "He can't see well" | 1/3 |
 
 | Q | What they got wrong | Cause in the cut | Fix | Cost |
 |---|---|---|---|---|
-| 1, 3 | Did not see it is a lighthouse | No exterior until 1:10 | Move the lighthouse wide (SH08) to second position | 0 s, 0 credits |
-| 4 | Ticket not noticed | Ticket still is 2 s, no stimulus | Mara's eyes go to the ticket in SH03; ticket still to 5 s; Tomas's line in SH06: "Your ferry's at six. Don't miss it." | +3 s, one regenerated clip |
-| 5 | Read as clumsiness | Tea spill is ambiguous | Tomas's hand searches for the cup before pouring | one new first frame |
+| 1, 3 | Did not see it is a lighthouse | The real harbour shot (SH02) frames the ferry, not the light | Re-crop SH02 so the lighthouse is in frame | 0 s, 0 credits |
+| 4 | Packed bag not noticed | The bag is in frame for 2 s, no stimulus | Mara's hand on the bag strap in the SH05 first frame; hold SH03 on the bag 2 s longer | +2 s, one regenerated first frame |
+| 5 | Read as clumsiness | The missed cup handle (SH06) is ambiguous | Tomas's hand searches along the table before it misses the handle | one new first frame |
 
-0:40 check after fixes: who the people are Y, the problem Y (his eyes), the goal Y (the ticket).
+0:40 check after fixes: who the people are Y, the problem Y (his eyes), the goal Y (the ferry at six).
 
 ---
 

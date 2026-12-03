@@ -69,7 +69,7 @@ New character sheets <N>, set plates <N>, first frames <N> x <TRIES> tries, vide
 - Music: <CUE, TIMECODE OR SILENCE>
 - Shots: <SH IDS, ONE LINE EACH>
 - No words needed because: <WHAT THE PICTURE ALREADY SAYS>
-- Truth tag: fact / staged image of a fact / metaphor / invented (labelled)
+- Truth tag: fact / staged-fact / own-words / real / invented (labelled)
 ```
 
 ---
@@ -80,53 +80,52 @@ New character sheets <N>, set plates <N>, first frames <N> x <TRIES> tries, vide
 # Spine v2: The Keeper's Daughter (status: APPROVED BY AUTHOR, day 3)
 
 - Replaces: spine v1
-- What changed and why: Mara now leaves (author's choice); the storm subplot is cut to one shot; the brass key replaces the logbook (no readable text needed).
-- What the film is for: "Caring for someone can mean trusting them to cope."
-- Approved: logline, ending, key motif, ten lines.
+- What changed and why: Mara now stays (author's choice); the storm subplot is cut; the lens cloth replaces the logbook (no readable text needed).
+- What the film is for: "Caring for someone can mean letting them help you."
+- Approved: logline, ending, cloth motif, five lines.
 
 ## The film in one breath
 | Field | Answer |
 |---|---|
-| Logline | A daughter with a ferry ticket to a mainland job discovers her father, the lighthouse keeper, is losing his sight, and must decide whether leaving is betrayal or trust. |
+| Logline | A daughter packed for a mainland job discovers her father, the lighthouse keeper, is losing his sight, and must decide at the ferry horn whether leaving is freedom or flight. |
 | Dramatic question | Will Mara get on the ferry? |
-| Theme | Letting someone go can be a form of care. |
-| Hero and flaw | Mara, 28; she fixes things for people instead of asking what they want. |
+| Theme | Staying can be a choice, not a duty. |
+| Hero and flaw | Mara, 28; she leaves before anyone can ask her to stay. |
 | Want | To take the mainland job. |
-| Need | To trust her father's own way of coping. |
+| Need | To let her father need her, and to choose it herself. |
 | Helper / opponent | Tomas, 64, both: he hides his sight to protect her plan. |
-| Lowest point | The lamp fails to light before dawn; her plan to "fix it" is gone. |
-| Choice | She leaves the key on the kitchen table and boards the ferry. |
-| Opening image | After the title card: Tomas's hand, pouring tea, misses the cup (SH02). |
-| Ending image | Mara's hand, steady on the ferry rail, while the lighthouse beam turns behind her (SH41). |
+| Lowest point | The LAMP ROOM at night: he cleans the lens by touch and says the light doesn't need his eyes (SH09-SH11). |
+| Choice | At the ferry horn she picks up her bag and walks back down the gangway (SH18). |
+| Opening image | After the title card and the real harbour: Tomas sets two cups by feel (SH04). |
+| Ending image | Two hands on one cloth in the LAMP ROOM at dusk (SH22). |
 
 ## Acts
-| Act | Time | Verb | Value | Motif (brass key) | Music |
+| Act | Time | Verb | Value | Motif (lens cloth) | Music |
 |---|---|---|---|---|---|
-| 1 Kitchen | 0:00-1:15 | notices | routine -> doubt | on Tomas's belt | M1 solo cello |
-| 2 Harbour | 1:15-2:30 | hesitates | plan -> doubt | absent | M2 sparse piano |
-| 3 Lamp room | 2:30-4:00 | learns | denial -> truth | given to Mara | M3 low strings, silence before the lamp fails |
-| 4 Ferry deck | 4:00-5:00 | trusts | fear -> trust | left on the table | M5 full theme |
+| 1 Kitchen | 0:00-1:08 | notices | routine -> doubt | not yet seen | M1 piano |
+| 2 Lamp room | 1:08-2:33 | learns | denial -> truth | in his hand, then taken by her | M2 quartet, silence over the beam |
+| 3 Ferry deck and harbour | 2:33-4:40 | chooses | flight -> choice | held by both | M5 finale |
 
 ## Motif and rhymes
-- Brass key: worn (SH02), handed over (SH27), left on the table (SH36), absent from Tomas's belt as he lights the lamp by touch (SH34).
-- Setup -> payoff: tea misses the cup (SH02) -> Tomas pours tea for two without spilling, counting by touch (SH35).
+- Lens cloth: his routine (SH09), taken by Mara (SH13), held by both (SH22).
+- Setup -> payoff: his hand misses the cup (SH06) -> two hands on one cloth (SH22).
 
 ## Numbers (checked by hand)
-Content 300 s (window 270-330 s), 42 shots, 10 lines (74 words), real 4 s (1.3% vs cap 15%, an example value; set it from your rules).
+Content 280 s (window 270-330 s), 23 shots, 5 lines (23 words), real 12 s (4.3% vs cap 15%, an example value; set it from your rules). Same shots as [tools/examples/shotlist.csv](../tools/examples/shotlist.csv).
 ```
 
 **Scene card example:**
 
 ```markdown
-### SC3 - LAMP ROOM, night (act 3)
-- Purpose: Tomas admits the truth.
+### SC2 - LAMP ROOM, night (act 2)
+- Purpose: Tomas's secret comes out.
 - Before -> after: denial -> truth.
-- Visual motif: Tomas hands Mara the brass key.
+- Visual motif: the lens cloth passes from his hand to hers.
 - Characters: MARA (performer, consent signed), TOMAS (synthetic).
 - Location + light: lamp room, warm lamp light from the lens, blue night outside.
-- Music: M3 from 2:30; 2 s silence at 3:52.
-- Shots: SH21 Tomas pats the bench for the cloth; SH22 Mara sees the cloth in front of him; SH24 his palm on the glass; SH27 the key.
-- No words needed because: his hand searching past the cloth says he cannot see.
+- Music: M2 from 1:08; silence from 2:00 over the beam (SH12).
+- Shots: SH08 Mara follows him up the stairs; SH09 he cleans the lens by touch; SH10-SH11 the two lines; SH12 the beam; SH13 she takes the cloth; SH14 he lets her.
+- No words needed because: his hand working by touch says he cannot see.
 - Truth tag: invented (fiction).
 ```
 
@@ -134,9 +133,9 @@ Content 300 s (window 270-330 s), 42 shots, 10 lines (74 words), real 4 s (1.3% 
 
 ## Notes from use
 
-1. **The author approves the spine, then you build.** When the author said a draft misrepresented the story, we rebuilt the spine from scratch instead of patching scenes. We kept the old draft for traceability and listed exactly what he approved.
+1. **The author approves the spine, then you build.** When the author said a draft did not match the documented facts, we rebuilt the spine from scratch instead of patching scenes. We kept the old draft for traceability and listed exactly what the author approved.
 2. **One value change per act, ideally one verb.** Write the dramatic question at the top and cut any shot that does not move its answer.
-3. **The low point removes the hero's old strategy.** Sadness is not a low point. Mara's plan to fix things fails when the lamp fails; that is what makes her choice meaningful.
+3. **The low point removes the hero's old strategy.** Sadness is not a low point. Tomas's plan to hide his sight fails when Mara takes the cloth; that is what makes her choice at the horn meaningful.
 4. **About three motifs get a full arc in five minutes.** Plant plainly, develop in a changed context, pay off through action. Everything else is decoration.
 5. **Check numbers by hand on the spine.** Runtime, shot count, words and real share were wrong in one draft's own header. A hand count on the spine is cheaper than a broken script.
 6. **Check that nothing important silently dropped out.** A recurring motif vanished between two versions and only the author caught it. A short arcs list on the spine makes this check easy.

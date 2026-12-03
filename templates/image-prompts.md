@@ -86,7 +86,7 @@ SHARED LOOK: cinematic, lightly stylised realism, soft painterly light, subtle 3
 shallow depth of field, gentle colour grade, 16:9.
 Palette (act 3, lamp room): warm amber from the lamp, deep blue night through the glass, brass highlights.
 BAN LINE: No text, no letters, no numbers, no logos, no flags, no signage, no watermarks,
-no religious buildings.
+no modern buildings.
 ```
 
 **Face anchor:**
@@ -99,7 +99,7 @@ no religious buildings.
   facial features. Head and shoulders, facing the camera, eye level, 85 mm lens. Plain light-grey
   wall, soft even daylight. Neutral, relaxed expression. Cinematic, lightly stylised realism, soft
   painterly light, subtle 35mm film grain, shallow depth of field, gentle colour grade. No text, no letters,
-  no numbers, no logos, no flags, no signage, no watermarks, no religious buildings.
+  no numbers, no logos, no flags, no signage, no watermarks, no modern buildings.
 - Size: 3:4, 2K. Tried on Nano Banana Pro, GPT Image 2.6 and Seedream v5 Pro; the performer picked the GPT Image 2.6 result (one face: GPT Image 2.6 is our default, see docs/03).
 ```
 
@@ -114,29 +114,29 @@ no religious buildings.
   chest height by the door. Palette: warm amber from the lamp, deep blue night through the glass,
   brass highlights. Cinematic, lightly stylised realism, soft painterly light, subtle 35mm film grain,
   shallow depth of field, gentle colour grade. No text, no letters, no numbers, no logos, no flags, no
-  signage, no watermarks, no religious buildings.
+  signage, no watermarks, no modern buildings.
 - Size: 16:9, 2K. Model: Seedream v5 Pro.
 ```
 
 **First frame:**
 
 ```markdown
-### SH03 · Mara sees it
-Gen: 10 s · Video model: Seedance 2.5 · Fallback: still with slow push-in
+### SH05 · The ferry leaves at six
+Gen: 15 s · Video model: Seedance 2.5 · Fallback: play the line off-screen over SH04
 - @Image1 = APPROVED MARA-1 (face only)
 - @Image2 = APPROVED TOMAS-1 (face only)
 - @Image3 = APPROVED MARA-C1 (clothes only; ignore face, background)
 - @Image4 = APPROVED SET-1 (set only)
-Start of the motion: Mara has just seen the tea spill.
-Prompt: Medium shot, 35 mm lens, eye level. The same woman as @Image1 stands in the doorway of the
-kitchen from @Image4, front three-quarter to camera, wearing the navy wool coat from @Image3. Brows
-drawn together, eyes fixed on the table, jaw set, mouth closed. At the table, the same man as @Image2
-sits with his back to the window, wiping a saucer with a cloth. A blank paper ticket under a sugar
-tin by his elbow. Mara on the left third, Tomas on the right third. Cold dawn light from the window
-behind Tomas. Palette: cold blue dawn, white enamel, worn wood. Cinematic, lightly stylised realism,
+Start of the motion: Mara is about to tell him the ferry time; she does not smile.
+Prompt: Medium shot, 35 mm lens, eye level. The same woman as @Image1 stands at the window of the
+kitchen from @Image4, front three-quarter to camera, wearing the navy wool coat from @Image3, one
+hand on the strap of a packed bag. Brows drawn together, jaw set, mouth closed, eyes on her father.
+At the table, the same man as @Image2 sits half turned away from her, wiping a cup with a cloth.
+Mara on the left third, Tomas on the right third. Cold dawn light from the window on her face, warm
+stove glow behind him. Palette: cold blue dawn, white enamel, worn wood. Cinematic, lightly stylised realism,
 soft painterly light, subtle 35mm film grain, shallow depth of field, gentle colour grade. No text, no letters,
-no numbers, no logos, no flags, no signage, no watermarks, no religious buildings.
-Must NOT appear: readable writing on the ticket, a smile, a third person.
+no numbers, no logos, no flags, no signage, no watermarks, no modern buildings.
+Must NOT appear: readable writing on the bag, a smile, a third person.
 Size: 16:9. Model: Nano Banana Pro (two faces in one frame).
 ```
 
@@ -144,7 +144,7 @@ Size: 16:9. Model: Nano Banana Pro (two faces in one frame).
 
 ## Notes from use
 
-1. **No ageing or fatigue words for a real person's face.** "Tired eyes", "weathered skin", "realistic skin with pores, no retouching" and cold-light references made a real person look aged; the anchor carried it into every frame, and frames built on it were rated 5/10. Describe the age range and features neutrally, and let the person choose the reference photos.
+1. **No ageing or fatigue words for a real person's face.** "Tired eyes", "weathered skin", "realistic skin with pores, no retouching" and cold-light references made the face drift from the real person; the anchor carried it into every frame, and the round was rejected. Describe the age range and features neutrally, and let the person choose the reference photos.
 2. **Faces go on the review board first, across several models.** One model was best for a single real person, another for two real people in one frame, a third for empty plates. The person picks the anchor before any frame is built on it.
 3. **Real people face the camera.** Front or three-quarter, never a back view, unless the person asks. Pure profiles were rejected; a back view wastes the likeness.
 4. **The first frame decides the mood.** Write the target emotion (brows, eyes, jaw, mouth) into the image prompt. For fear or anger, regenerate the frame with that face; a smiling first frame undermines the scene.

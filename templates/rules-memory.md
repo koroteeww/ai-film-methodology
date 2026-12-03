@@ -62,7 +62,7 @@ Rules for rule files:
 ```markdown
 # First frame carries the emotion
 Rule: write the target emotion of the scene into the first-frame image prompt (brows, jaw, eyes, mouth).
-Why: SH07 started from a frame where Mara half-smiled; the clip read as a warm moment although the
+Why: SH05 started from a frame where Mara half-smiled; the clip read as a warm moment although the
 motion prompt said her face hardens (2026-05-06).
 How to apply: every frame prompt has an expression line; the static check fails a speaking or
 bad-news shot whose first frame has no expression line.

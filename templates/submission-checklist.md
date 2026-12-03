@@ -32,8 +32,8 @@ Source tags: [M] main page · [S] submit page · [T] terms and conditions · [F]
 
 ```markdown
 ## Rules
-- [ ] Content runtime <M:SS> inside the window <MIN>-<MAX> (excluding intro and credits); whole file under <CAP>.
-- [ ] Mandatory intro at the very start (probed: length, resolution, fps, alpha), if required.
+- [ ] Content runtime <M:SS> inside the window <MIN>-<MAX> (excluding whatever your rules exclude: titles, credits, a required intro); whole file under <CAP>.
+- [ ] Any required opening clip placed and probed (length, resolution, fps, alpha), if the rules ask for one.
 - [ ] Resolution <RES>, aspect <16:9>, container <MP4>; plays end to end.
 - [ ] Subtitles burned in and readable on a phone; separate .srt prepared.
 - [ ] Rating scan, including backgrounds: no flags, political symbols, officials, logos, brands, religious buildings, readable plates or strangers' faces.
@@ -95,10 +95,10 @@ All rules, limits and numbers in this example are invented example values for th
 
 **Final QC (filled lines):**
 
-- [x] Content runtime 5:00 inside 4:00-7:00 (example window); whole file 5:21 including intro and 12 s of credits, under the 8:00 cap.
+- [x] Content runtime 4:40 inside 3:00-8:00 (example window); whole file 4:40 including the 18 s disclosure and credits card, under the 10:00 cap.
 - [x] ebur128: integrated -14.1 LUFS, true peak -1.6 dBTP.
-- [x] freezedetect: one hit at 0:24.5 (SH05, 5.0 s) = the intended still of the ticket under the sugar tin. OK.
-- [x] Seedance share 93.7% vs a 60% floor (example value).
+- [x] freezedetect: one hit at 4:22.0 (SH23, 18 s) = the intended disclosure and credits card. OK.
+- [x] AI-video share 87.5% vs a 60% floor (example value, as in tools/examples/shotlist_config.json).
 
 **Upload:** "The Keeper's Daughter | AI short film" · Unlisted · not for kids · altered content: Yes · tested logged out at 1080p.
 
@@ -108,7 +108,7 @@ All rules, limits and numbers in this example are invented example values for th
 Cinematic movie poster, 2:3 vertical composition, for a quiet family drama.
 A young woman with dark hair tied back, navy wool coat, standing at the rail of a ferry deck, looking
 back over her shoulder. Middle: a small island with a white lighthouse at dawn, its beam turning.
-Top: wide empty pale sky. Symbolic element: a brass key in her closed hand. Colour palette: cold
+Top: wide empty pale sky. Symbolic element: a folded white cloth in her closed hand. Colour palette: cold
 blue dawn, warm amber beam. Soft light, subtle film grain. No text, no letters, no logos.
 ```
 
@@ -125,7 +125,7 @@ Nothing needed from the author for: music, subtitles, poster, QC report.
 
 ## Notes from use
 
-1. **Read the form, not only the rules page.** The submit form's script bundle held facts missing from the human-readable pages, including a later upload step. Tag every fact with its source and recheck shortly before submitting.
+1. **Read the form, not only the rules page.** The submit form's script bundle held facts missing from the human-readable pages, such as word limits. Tag every fact with its source and recheck shortly before submitting.
 2. **Burn subtitles in.** When the rules allow embedded or supplied subtitles but jurors watch a private link, soft tracks may never be switched on.
 3. **The link is part of the film.** Unlisted, tested logged out at full resolution, never replaced after submitting. Keep a separate cut for other festivals if the contest has exclusivity terms, and post nothing publicly before it allows.
 4. **QC with numbers.** One ffmpeg pass for loudness, true peak, black and frozen frames, then a human look on a phone. Investigate every detector hit, but report each one with its real severity: most hits are intended stills, not defects.
