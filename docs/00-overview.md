@@ -64,4 +64,4 @@ All examples use one invented film, **"The Keeper's Daughter"**: MARA (28) must 
 
 ## Tools used
 
-Claude Code (agent and subagents), Seedance 2.5 / 2.0 (image-to-video, via Higgsfield), GPT Image 2.6, Nano Banana Pro and Seedream v5 Pro (images), Suno (instrumental score), Whisper (transcription checks), ffmpeg (all editing and mastering), and Python scripts written during the project; see [tools/](../tools/README.md). Model names, versions and prices are as of late 2026 and will date quickly. The method should outlast them.
+Claude Code (agent and subagents), Seedance 2.5 / 2.0 (image-to-video, via Higgsfield), GPT Image 2.6, Nano Banana Pro and Seedream v5 Pro (images), Suno (instrumental score), Whisper (transcription checks), ffmpeg (all editing and mastering), and Python scripts written during the project; 38 of them are in [tools/](../tools/README.md) as generic tools. Model names, versions and prices are as of late 2026 and will date quickly. The method should outlast them.

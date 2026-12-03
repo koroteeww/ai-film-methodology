@@ -120,7 +120,7 @@ The matching CSV rows are in [shot-list.csv](shot-list.csv).
 
 ## Notes from use
 
-1. **Script as data.** We kept the script as one list of shot records in a builder script and generated everything else from it: the readable script, the CSV, the video prompts, the animatic data and the rough cut. Hand-edited copies drift; generated files carry "do not edit by hand". That builder script is not included in this repo (see [tools/README.md](../tools/README.md#not-included-and-why)); [tools/shotlist_check.py](../tools/shotlist_check.py) checks the CSV and the cards it produces.
+1. **Script as data.** We kept the script as one list of shot records in a builder script and generated everything else from it: the readable script, the CSV, the video prompts, the animatic data and the rough cut. Hand-edited copies drift; generated files carry "do not edit by hand". A generic version is [tools/build_script.py](../tools/README.md#build_scriptpy-the-script-as-data) (example input: [tools/examples/pipeline/script.json](../tools/examples/pipeline/script.json)); [tools/shotlist_check.py](../tools/shotlist_check.py) checks the CSV and the cards it produces.
 2. **Edit seconds and generation seconds are different columns.** Generation length is whole seconds with a minimum of 4-5 s; edit length can be fractional. Generate a little longer and trim. Keeping both columns made the paid-seconds budget exact.
 3. **Every card has a fallback.** Usually the approved still with a slow push-in. A shot that failed its third take never blocked the edit.
 4. **Stable IDs.** We kept shot IDs stable across scenario versions so paid and approved clips stayed valid, gave new shots new IDs, and wrote "what changed and why" in each version.

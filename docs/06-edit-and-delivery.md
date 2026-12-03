@@ -38,7 +38,7 @@ A plain HTML page with a small JS player and a generated data file (one record p
 We chose plain HTML/JS plus ffmpeg over video frameworks that need npm installs and a headless browser download. Under a deadline, zero setup wins; heavier tools are an optional upgrade.
 
 Two traps:
-- **Python's `http.server` cannot seek video.** It always answers 200 with the whole file. Serve the page with a small Range-aware server that answers 206 Partial Content.
+- **Python's `http.server` cannot seek video.** It always answers 200 with the whole file. Serve the page with a small Range-aware server that answers 206 Partial Content (`tools/range_server.py`, or `tools/build_animatic.py --serve`).
 - **A seek before load is lost.** Set `video.currentTime` again in `onloadedmetadata`.
 
 ### Previz with scratch voices
@@ -61,7 +61,7 @@ A full rebuild took about 3 minutes for the rough cut and 6-7 minutes for the fu
 
 ## 2. Script as data: one source of truth
 
-The builder scripts we used for this section and the next (photomatic, animatic, previz, rough cut) are **not included** in this repo: they were tied to one film's data. What each did is listed in [tools/README.md, "Not included"](../tools/README.md#not-included-and-why); the data formats are in [edit-data-formats.md](../templates/edit-data-formats.md).
+Generic versions of the builders we used for this section and the next are in [tools/](../tools/README.md#previews-and-cuts): `build_script.py` (script JSON to shot list, script cards and video prompts, with the consistency checks below), `build_plates.py` (photomatic), `build_animatic.py`, `build_previz.py`, `build_roughcut.py`, `build_temp_score.py` and `build_text_layer.py`. An example script is [tools/examples/pipeline/script.json](../tools/examples/pipeline/script.json); the data formats are in [edit-data-formats.md](../templates/edit-data-formats.md). Per-film special cases were left out (see [tools/README.md, "Not included"](../tools/README.md#not-included-and-why)).
 
 Keep the script as code: one list of shot records. Generate everything else from it:
 - the readable script (Markdown);
@@ -218,7 +218,7 @@ Burned subtitles in the master, plus a clean `.srt` (spoken lines and captions) 
 |---|---|
 | Lines | at most 2 |
 | Characters per line | at most about 42 |
-| Two-line split | balanced, near the middle, above about 48 characters |
+| Two-line split | balanced, near the middle, above about 48 characters (the default `--split-at` of `tools/build_subs.py` and `tools/build_text_layer.py`) |
 | Minimum on screen | 1.2-1.3 s |
 | Maximum on screen | about 10 s |
 | Gap to the next cue | end 0.08 s before the next starts; no overlaps |
@@ -232,6 +232,8 @@ The model does not always speak at the planned time, or say exactly the planned 
 2. Keep the **script text** as the cue text; take only the times from detection.
 3. Give the human a **listening sheet**: one row per line, a 4-second audio snippet and the cue text. They mark lines where the model said something different; fix the text.
 4. Fix any overlapping cues.
+
+This voice-activity-span method is not a tool in this repo (see [tools/README.md, "Not included"](../tools/README.md#not-included-and-why)). The word-timing route below is: `tools/transcribe.py` (word timestamps) -> `tools/align_lines.py` (known lines to those words, with overrides and confidence labels) -> `tools/build_subs.py` (SRT, ASS and a review sheet).
 
 ### Transcription
 For known text (lines, lyrics), recognise with word timestamps, then align the known text to the recognised words. Never use the recogniser's text.
@@ -345,7 +347,7 @@ Full list: [submission-checklist.md](../templates/submission-checklist.md).
 - [ ] No text requested from image or video models.
 - [ ] All text in one ASS layer, drawn after the upscale.
 - [ ] Stamps and name cards reviewed on one sheet; check sheets rendered.
-- [ ] Subtitles: 2 lines max, ~42 chars, >= 1.2 s, <= 10 s, no overlaps, timed to actual speech.
+- [ ] Subtitles: 2 lines max, ~42 chars per line (split above ~48), >= 1.2 s, <= 10 s, no overlaps, timed to actual speech.
 - [ ] Burned-in subtitles plus a clean `.srt`.
 
 **Masters**

@@ -293,7 +293,7 @@ Two lessons from the shape of this table:
 - [ ] Roles written down: the author decides taste and truth; the agent proposes and builds.
 - [ ] Review board running; one decision per card; cost shown per card and per round.
 - [ ] Spend rules set: credit split, 25% reserve, stop at the reserve or after three failed takes (then the fallback), log before/after balance.
-- [ ] Generation log, download check and clip check in place before the first paid batch (only the clip checker ships in [../tools/](../tools/README.md); the logger and download checker are described there under "Not included").
+- [ ] Generation log, download check and clip check in place before the first paid batch (`save_generation.py`, `check_downloads.py` and `check_clip.py` in [../tools/](../tools/README.md)).
 
 **Every paid round**
 - [ ] Pilot done for anything unverified.

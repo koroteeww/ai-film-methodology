@@ -2,7 +2,7 @@
 
 How to make a short film with AI, written down from a real production.
 
-One human author and an AI coding agent (Claude Code, with subagents) made a finished ~5.5-minute drama for an AI film contest in about eleven days. It has 56 shots, AI keyframes, image-to-video clips with spoken lines, an AI instrumental score and a fully scripted edit. The film and its story stay private. This repo keeps the parts anyone can reuse: the order of work, the rules that kept quality up and costs down, the failures and what fixed them, fill-in templates, and small tools.
+One human author and an AI coding agent (Claude Code, with subagents) made a finished ~5.5-minute drama for an AI film contest in about eleven days. It has 56 shots, AI keyframes, image-to-video clips with spoken lines, an AI instrumental score and a fully scripted edit. The film and its story stay private. This repo keeps the parts anyone can reuse: the order of work, the rules that kept quality up and costs down, the failures and what fixed them, fill-in templates, and 38 command-line tools that cover the pipeline from story to provenance.
 
 It is written for two readers:
 
@@ -40,9 +40,10 @@ templates/   25 fill-in templates: concept rubric, logline test, story spine, sh
              cue sheet, edit data formats, provenance log, AI disclosure, consent form,
              submission checklist, and for running the project: NEXT.md hand-off,
              production plan, rules memory, contest rules (JSON)
-tools/       small Python tools: local review board for paid generations, clip checker,
-             contact sheets, provenance table builder, shot list checker, beat map,
-             loudness master
+tools/       38 Python tools: review board and card writer for paid generations, generation
+             logger, download and clip checkers, script-as-data builder, animatic, previz,
+             rough cut, temp score, subtitles and text layer, face blurring, archive OCR
+             and photo search, loudness master, QC, provenance table
 ```
 
 ## What is not here

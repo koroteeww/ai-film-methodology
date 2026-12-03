@@ -21,7 +21,7 @@ declared separately); CARD counts toward the runtime only.
 
 Limits and prices come from a JSON config (see tools/examples/shotlist_config.json).
 Optionally checks a script file whose shot headings carry durations, e.g. the shot-card heading
-"### SH07 · Mara sees it · 60.0-68.0 · edit 8 s · gen 10 s · AI · invented" (the first "<N> s" after
+"### SH07 \u00b7 Mara sees it \u00b7 60.0-68.0 \u00b7 edit 8 s \u00b7 gen 10 s \u00b7 AI \u00b7 invented" (the first "<N> s" after
 the ID is read, so put the edit length first) or the short form "### SH03 | HARBOUR | 6 s".
 Not checked here (do it in the static prompt check): that each scripted line appears word for word
 in the shot's video prompt.

@@ -47,7 +47,7 @@ Human-friendly variant for a notebook:
 
 ## 3. Download check log (one line per downloaded file)
 
-Written by a download checker, which is **not included** in this repo (see [tools/README.md, "Not included"](../tools/README.md#not-included-and-why)); fill it by hand or with your own script.
+Written by [`tools/check_downloads.py`](../tools/README.md#check_downloadspy-check-every-downloaded-clip-against-the-plan) to `review/downloads.jsonl` (rewritten on every run; the SHA-256 goes in `checksum`), or fill it by hand.
 
 ```json
 {"shot": "<SHOT ID>", "file": "<RELATIVE PATH>", "bytes": 0, "checksum": "<SHA-256 OF THE ORIGINAL>", "dur": 0.0, "w": 0, "h": 0, "fps": 0, "audio": false, "tool": "<MODEL>", "settings": "<RES, LEN, AUDIO>", "cost": 0, "gen_id": "<PLATFORM JOB ID>", "when": "<ISO TIME>", "note": ""}

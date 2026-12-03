@@ -44,7 +44,7 @@ Automatic (tools/check_clip.py)
 - [ ] 1-frame-per-second contact sheet made and labelled.
 - [ ] Offline speech-to-text transcript vs expected line: word match <0.00-1.00> (1.0 = same words, same order), or skipped with `--no-transcribe`.
 
-By hand, or by your own download checker (not included in this repo; see tools/README.md, "Not included")
+Automatic for a batch (tools/check_downloads.py), or by hand
 - [ ] File name follows <SHOT>-take<N>__<MODEL>__<JOB8>.mp4; original kept untouched (size and SHA-256 logged).
 - [ ] Plays end to end; 16:9 within 0.03; >= 720p.
 - [ ] Audio track: expected <YES/NO>; found <YES/NO> (ffprobe lists an audio stream).

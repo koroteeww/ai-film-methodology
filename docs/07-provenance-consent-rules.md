@@ -84,7 +84,7 @@ Log every generation at the moment you download it. Doing it later does not work
 
 ### The log line
 
-An append-only `gens/log.jsonl`, one line per generation, plus a readable `gens/LOG.md` (one human-readable line per generation: time, file, model, cost, verdict; the project layout in [AGENTS.md](../AGENTS.md#3-set-up-the-humans-project) has both). Our logger script is **not included** (tied to one platform; see [tools/README.md, "Not included"](../tools/README.md#not-included-and-why)); write the line by hand or with a few lines of code, and `tools/provenance.py` reads it.
+An append-only `gens/log.jsonl`, one line per generation, plus a readable `gens/LOG.md` (one human-readable line per generation: time, file, model, cost, verdict; the project layout in [AGENTS.md](../AGENTS.md#3-set-up-the-humans-project) has both). [`tools/save_generation.py`](../tools/README.md#save_generationpy-save-and-log-every-generation) does all of this in one command: it copies the download under the conventional name, writes the sidecar and appends the `log.jsonl` line and the `LOG.md` row; `tools/provenance.py` reads the log.
 
 | Field | Meaning |
 |---|---|
@@ -104,9 +104,9 @@ Also log `prompt` (the full prompt, or a pointer such as `prompts_act1.md#v3`) a
 
 See [../templates/provenance-log.md](../templates/provenance-log.md) for a blank log and a filled example.
 
-### A download checker (not included in this repo)
+### A download checker
 
-We used a small script that checked every take: file name follows the convention, the file plays, it is long enough for the shot, the aspect ratio is 16:9 within 0.03, it is at least 720p, and it has no unexpected audio track. It logged size and a content hash so you can later prove the original is untouched, and it summed the cost. It was tied to one platform, so it is **not included**; [../tools/README.md](../tools/README.md) ("Not included") says what it did and how to do the same checks with ffprobe. The included `check_clip.py` covers duration, size, fps, a contact sheet and the transcript.
+We used a small script that checked every take: file name follows the convention, the file plays, it is long enough for the shot, the aspect ratio is 16:9 within 0.03, it is at least 720p, and it has no unexpected audio track. It logged size and a content hash so you can later prove the original is untouched, and it summed the cost. The generic version is [`tools/check_downloads.py`](../tools/README.md#check_downloadspy-check-every-downloaded-clip-against-the-plan): it checks every take against the shot list and `gens/log.jsonl` and writes the download check log of [provenance-log.md, section 3](../templates/provenance-log.md#3-download-check-log-one-line-per-downloaded-file). `tools/check_clip.py` adds, per clip, a contact sheet and the transcript.
 
 ---
 
@@ -237,7 +237,7 @@ See [../templates/consent-form.md](../templates/consent-form.md).
 
 ## 9. Privacy: strangers' faces
 
-Before any personal photo becomes AI input, blur every face that is not an enrolled, consenting person. Our face-masking tool is **not included** (see [tools/README.md, "Not included"](../tools/README.md#not-included-and-why)); the steps below are enough to rebuild it, or do the masking by hand in an image editor.
+Before any personal photo becomes AI input, blur every face that is not an enrolled, consenting person. [`tools/blur_faces.py`](../tools/README.md#blur_facespy-keep-consenting-faces-blur-everyone-else) does steps 1-3 below and [`tools/mask_regions.py`](../tools/README.md#mask_regionspy-blur-chosen-rectangles) does step 4; you can also do the masking by hand in an image editor.
 
 **What worked:**
 
