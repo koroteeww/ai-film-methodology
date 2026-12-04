@@ -12,7 +12,7 @@ The repo is a method, not a film. Every example uses the invented film **"The Ke
 2. [docs/00-overview.md](docs/00-overview.md): the pipeline, the eleven days, the ten rules.
 3. [docs/08-working-with-ai-agents.md](docs/08-working-with-ai-agents.md): roles, the approval gate, budgets, plans as files, rules memory. Read all of it.
 4. [docs/07-provenance-consent-rules.md](docs/07-provenance-consent-rules.md), sections 1-3: read the rules from primary sources, log from day one.
-5. Then the doc for the step you are on: [01 story](docs/01-story-development.md), [02 review loop](docs/02-review-loop.md), [03 images](docs/03-images-and-characters.md), [04 video](docs/04-video-generation.md), [05 music](docs/05-music-and-sound.md), [06 edit](docs/06-edit-and-delivery.md).
+5. Then the doc for the step you are on: [01 story](docs/01-story-development.md), [02 review loop](docs/02-review-loop.md), [03 images](docs/03-images-and-characters.md), [04 video](docs/04-video-generation.md), [05 music](docs/05-music-and-sound.md), [06 edit](docs/06-edit-and-delivery.md). If the human has several story ideas or a large archive and no chosen story yet, read [09 scenario tournament](docs/09-scenario-tournament.md) before 01-02.
 6. [tools/README.md](tools/README.md) before you run any tool, including its "Not included" section.
 
 The tools you use first: `save_generation.py` (save and log every result), `queue_cards.py` and `review_server.py` (the approval board), `check_clip.py` (each clip), `provenance.py` (the provenance table), `shotlist_check.py` and `build_script.py` (the shot list and the script as data). The rest of the 38 tools come in at their stage; [tools/README.md](tools/README.md#pipeline-map) maps them.

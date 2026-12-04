@@ -25,6 +25,7 @@ It is written for two readers:
 | 06 | [Edit and delivery](docs/06-edit-and-delivery.md) | photomatic to final master, ffmpeg settings, subtitles, QC |
 | 07 | [Provenance, consent, rules](docs/07-provenance-consent-rules.md) | generation logs, AI disclosure, consent, contest rules |
 | 08 | [Working with AI agents](docs/08-working-with-ai-agents.md) | review board, budgets, plans as files, rules memory |
+| 09 | [Scenario tournament](docs/09-scenario-tournament.md) | many stories compete blind in pairs and evolve; truth gates; the winners become scripts; shoot-day plan |
 
 3. Copy what you need from [templates/](templates/) and [tools/](tools/README.md).
 
@@ -33,17 +34,19 @@ Every example uses one invented film, **"The Keeper's Daughter"**: MARA (28) mus
 ## What is in the repo
 
 ```
-docs/        the method, step by step (00-08)
+docs/        the method, step by step (00-08), plus 09: the scenario tournament
 AGENTS.md    read-this-first for AI agents: intake questions, project layout, hard rules
 templates/   25 fill-in templates: concept rubric, logline test, story spine, shot list,
              image and video prompt skeletons, review panel, review-board card, clip QA,
              cue sheet, edit data formats, provenance log, AI disclosure, consent form,
              submission checklist, and for running the project: NEXT.md hand-off,
-             production plan, rules memory, contest rules (JSON)
+             production plan, rules memory, contest rules (JSON); and tournament treatment,
+             shoot-day plan
 tools/       38 Python tools: review board and card writer for paid generations, generation
              logger, download and clip checkers, script-as-data builder, animatic, previz,
              rough cut, temp score, subtitles and text layer, face blurring, archive OCR
-             and photo search, loudness master, QC, provenance table
+             and photo search, loudness master, QC, provenance table;
+             and scenario_tournament/, a self-improving scenario agent that runs the tournament
 ```
 
 ## What is not here

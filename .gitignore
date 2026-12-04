@@ -5,3 +5,8 @@ out/
 inbox/
 backup/
 *.part
+.pytest_cache/
+# a film project's private files, if someone runs the agent inside the repo
+.env
+project.json
+*.sqlite

@@ -27,6 +27,7 @@ All examples use one invented film, **"The Keeper's Daughter"**: MARA (28) must 
 | Step | Doc | Main output | Key template |
 |---|---|---|---|
 | Story | [01](01-story-development.md) | one-page spine, fact-tagged | [story-spine](../templates/story-spine.md) |
+| Choosing the story (optional) | [09](09-scenario-tournament.md) | the strongest of many stories, as a treatment and a script | [tournament-treatment](../templates/tournament-treatment.md) |
 | Review loop | [02](02-review-loop.md) | shooting script | [simulated-review-panel](../templates/simulated-review-panel.md) |
 | Images | [03](03-images-and-characters.md) | approved first frame per shot | [image-prompts](../templates/image-prompts.md) |
 | Video | [04](04-video-generation.md) | approved clip per shot | [video-prompts](../templates/video-prompts.md) |

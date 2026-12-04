@@ -36,6 +36,7 @@ script as data                                                                  
 | Delivery | `burn_subs`, `master_loudness`, `qc_render` | [06 s.4-8](../docs/06-edit-and-delivery.md#4-encoding-settings) |
 | Provenance | `provenance` (table), fed by `save_generation` and `check_downloads` logs | [07](../docs/07-provenance-consent-rules.md) |
 | Any stage | `project_index` (a map of the project for a new session or subagent) | [08](../docs/08-working-with-ai-agents.md) |
+| Choosing the story | [`scenario_tournament/`](scenario_tournament/README.md): a package, not a single script. It reads the archive into a SQLite brain, then runs blind pairwise judging, evolution and finalist scripts through OpenRouter (paid; a free dry run gives the estimate) | [09](../docs/09-scenario-tournament.md) |
 
 ## Contents
 

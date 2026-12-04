@@ -1,0 +1,47 @@
+{
+  "_comment": "Example project: the invented film 'The Keeper's Daughter'. Copy to your project folder as project.json and replace every value. Keep your project.json private.",
+  "filmmaker": "Mara Lind",
+  "contest": "an AI film contest (5-7 minutes, at least 70% generated with the contest's video model, 3-10 s shots)",
+  "contest_short": "the AI film contest",
+  "juror_persona": "a festival juror for an international AI short-film contest",
+  "real_faces": "Mara; her father Tomas (consent planned for the shoot day); deceased relatives from the family archive",
+  "cleared_today": "Mara",
+  "excluded": "Mara's divorce and her brother's illness",
+  "themes": ["Human Relationships", "Humans & AI", "Truth, Fake News & Misinformation",
+             "Climate, Nature & Our Changing Planet", "Society, Community & Humanitarian Issues"],
+  "entities": {
+    "person:tomas": "tomas|father|keeper|отец|папа",
+    "person:mara": "mara|daughter|дочь",
+    "place:island": "island|остров|harbour|harbor|гавань",
+    "place:mainland": "mainland|city|город",
+    "motif:lighthouse": "lighthouse|lamp|lens|маяк|линза",
+    "motif:cloth": "lens cloth|cloth|тряпк",
+    "motif:ferry": "ferry|паром|boat|лодк",
+    "motif:sight": "sight|blind|eyes|зрени|слеп",
+    "motif:leaving": "leave|leaving|bag|suitcase|уехат|чемодан"
+  },
+  "routes": [
+    ["^facts.*\\.txt$", "facts_txt"],
+    ["^bio.*\\.docx$", "bio_docx"],
+    ["^chat_export.*\\.txt$", "memory_lines"],
+    ["^book.*\\.docx$", "book_docx"],
+    ["^concepts.*\\.txt$", "concepts_txt"],
+    ["^scenario-plans.*\\.md$", "plans_md"],
+    ["^scenario.*\\.docx$", "scenario_docx"],
+    ["^prompt-.*\\.md$", "prompt_md"],
+    ["\\.md$", "research_md"],
+    ["\\.docx$", "bio_docx"],
+    ["\\.txt$", "facts_txt"]
+  ],
+  "contest_rules": [
+    "Runtime 5:00-7:00 total; plan 6:00-6:30 of content.",
+    "At least 70% of the film generated with the contest's video model; shots 3-10 s.",
+    "Name one official award theme explicitly.",
+    "No logos, flags, officials, religious buildings, readable brands or app UIs; all on-screen text is added in the edit."
+  ],
+  "house_rules": [
+    "No voiceover. Tell the story through shots and characters, not narration.",
+    "Never present invented events or people as real. Mark TRUE vs INVENTED; fiction uses original characters.",
+    "Living relatives appear only with signed consent; keep excluded topics out unless fictionalized."
+  ]
+}
